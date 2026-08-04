@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>What Do We Believe? &mdash; Guide to Truth Ministry</title>
-<link rel="icon" href="../img/icon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="../img/icon-180.png">
+<title>Guide to Truth Ministry &mdash; Bible study from Taranaki, New Zealand</title>
+<meta name="description" content="Verse-by-verse Bible study in the prophecies of Daniel and Revelation. Weekly online sessions from Stratford, Taranaki, New Zealand.">
+
+<link rel="icon" href="img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:title" content="Guide to Truth Ministry">
+<meta property="og:description" content="Verse-by-verse Bible study in the prophecies of Daniel and Revelation.">
+<meta property="og:image" content="https://guidetotruth.github.io/img/banner-wide.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&amp;display=swap" rel="stylesheet">
@@ -21,891 +28,260 @@
   --parch-2:#efe6d2;
   --ink:#2a2620;
   --muted:#6d6455;
-  --ok:#2f6b46;
-  --diff:#8c3a2e;
+  --rust:#8c2f2a;
   --display:"Playfair Display",Cambria,Georgia,serif;
   --body:Cambria,Georgia,"Times New Roman",serif;
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
-  background:var(--parch);
-  color:var(--ink);
-  font-family:var(--body);
-  font-size:17px;
-  line-height:1.6;
-  padding-bottom:env(safe-area-inset-bottom);
+  margin:0;background:var(--parch);color:var(--ink);
+  font-family:var(--body);font-size:17px;line-height:1.65;
 }
-.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+a{color:var(--navy-2)}
+img{max-width:100%;height:auto;display:block}
 
-/* ---------- header ---------- */
-header{
+/* ================= masthead: the map is the hero ================= */
+.mast{
   background:var(--navy);
-  color:var(--parch);
-  padding:22px 0 20px;
-  border-bottom:3px solid var(--gold);
+  background-image:radial-gradient(ellipse 70% 80% at 50% 45%, #1c3b64 0%, var(--navy) 55%, #0b1a2e 100%);
+  border-bottom:4px solid var(--gold);
+  padding:38px 0 34px;
+  position:relative;overflow:hidden;
 }
-header .idrow{display:flex;align-items:center;gap:13px}
-header .compass{
-  flex:none;display:block;width:44px;height:44px;border-radius:50%;
-  border:1px solid rgba(200,162,74,.4);
+/* faint chart hatching, the paper the map was drawn on */
+.mast::before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(-45deg,transparent 0 24px,rgba(200,162,74,.04) 24px 25px);
+  pointer-events:none;
 }
-header .compass img{display:block;width:100%;height:100%;border-radius:50%}
-header .compass:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-header .eyebrow{
-  font-family:var(--body);
-  font-size:.72rem;
-  letter-spacing:.22em;
-  text-transform:uppercase;
-  color:var(--gold-2);
-  margin:0 0 4px;
+.mast .wrap{position:relative;z-index:1}
+
+.mast h1.banner{
+  margin:0 auto;max-width:880px;position:relative;
+  font-size:0;               /* h1 carries no text of its own — the map is the wordmark */
 }
-header h1{
-  font-family:var(--display);
-  font-weight:700;
-  font-size:1.55rem;
-  line-height:1.2;
-  margin:0;
+.banner img{
+  width:100%;
+  aspect-ratio:1500/451;     /* reserves the right space before the image loads */
+  filter:drop-shadow(0 14px 30px rgba(0,0,0,.45));
+  animation:unfurl .9s cubic-bezier(.2,.7,.3,1) both;
+}
+@media(max-width:640px){
+  .banner img{aspect-ratio:800/451}
+}
+@keyframes unfurl{
+  from{opacity:0;transform:scale(.975) translateY(10px)}
+  to{opacity:1;transform:none}
 }
 
-/* ---------- progress ---------- */
-.progress{
-  position:sticky;top:0;z-index:10;
-  background:var(--parch);
-  border-bottom:1px solid rgba(16,35,63,.14);
-  padding:10px 0 9px;
+.verse{
+  margin:26px auto 0;max-width:38em;text-align:center;
+  color:rgba(246,240,226,.9);font-size:1.02rem;
+  animation:fadeup 1s .35s cubic-bezier(.2,.7,.3,1) both;
 }
-.progress .wrap{display:flex;align-items:center;gap:12px}
-.badge{
-  flex:none;
-  background:var(--gold);
-  color:var(--navy-3);
-  font-family:var(--body);
-  font-weight:bold;
-  font-size:.78rem;
-  letter-spacing:.04em;
-  padding:3px 10px;
-  border-radius:2px;
-  white-space:nowrap;
+.verse .rule{
+  width:60px;height:1px;background:var(--gold);margin:0 auto 18px;opacity:.7;
 }
-.bar{flex:1;height:3px;background:rgba(16,35,63,.14);border-radius:2px;overflow:hidden}
-.bar span{display:block;height:100%;background:var(--gold);width:0;transition:width .35s ease}
-
-/* ---------- panels ---------- */
-main{padding:26px 0 60px}
-.panel{display:none}
-.panel.on{display:block;animation:rise .32s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.verse cite{
+  display:block;font-style:normal;font-size:.76rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold-2);margin-top:12px;
+}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
-  .panel.on{animation:none}
-  .bar span{transition:none}
+  .banner img,.verse{animation:none}
 }
 
-h2{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.28;margin:0 0 14px}
-h3{font-family:var(--display);font-weight:700;font-size:1.08rem;margin:0 0 8px}
-p{margin:0 0 14px}
-.lead{font-size:1.03rem}
-.small{font-size:.88rem;color:var(--muted)}
-
-.topic{
-  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--navy-2);font-weight:bold;margin:0 0 10px;
+/* ================= sections ================= */
+section{padding:56px 0}
+.sec-head{
+  font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--navy-2);font-weight:bold;margin:0 0 8px;
 }
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.55rem,4vw,2.05rem);
+  line-height:1.2;margin:0 0 18px}
+h3{font-family:var(--display);font-weight:700;font-size:1.25rem;margin:0 0 10px}
+p{margin:0 0 16px}
+.small{font-size:.9rem;color:var(--muted)}
+.intro{max-width:42em}
 
-/* ---------- notice ---------- */
-.notice{
-  background:var(--parch-2);
-  border-left:4px solid var(--gold);
-  padding:16px 18px;
-  margin:0 0 22px;
+/* ================= cards ================= */
+.cards{display:grid;gap:20px;grid-template-columns:1fr;margin-top:30px}
+@media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+.card{
+  background:#fff;border:1px solid rgba(16,35,63,.15);
+  border-top:3px solid var(--gold);
+  padding:26px 24px 24px;
+  display:flex;flex-direction:column;
+  transition:transform .18s ease, box-shadow .18s ease;
 }
-.notice h3{margin-bottom:6px}
-.notice ul{margin:0;padding-left:20px}
-.notice li{margin-bottom:5px}
-
-/* ---------- options ---------- */
-.opts{list-style:none;margin:0 0 22px;padding:0}
-.opts li{margin-bottom:10px}
-.opt{
-  display:block;width:100%;text-align:left;
-  font-family:var(--body);font-size:1rem;line-height:1.45;
-  background:#fff;
-  color:var(--ink);
-  border:1.5px solid rgba(16,35,63,.2);
-  border-radius:3px;
-  padding:14px 16px;
-  cursor:pointer;
-  transition:border-color .15s, background .15s;
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(16,35,63,.11)}
+@media (prefers-reduced-motion:reduce){.card:hover{transform:none}}
+.card .kicker{
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);font-weight:bold;margin:0 0 10px;
 }
-.opt:hover{border-color:var(--gold)}
-.opt:focus-visible{outline:3px solid var(--navy-2);outline-offset:2px}
-.opt.picked{border-color:var(--gold);background:#fffdf5;box-shadow:inset 3px 0 0 var(--gold)}
-.opt .key{
-  font-weight:bold;color:var(--navy-2);margin-right:8px;
-}
-
-/* ---------- buttons ---------- */
-.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px}
-.btn{
-  font-family:var(--body);font-size:1rem;
-  padding:13px 26px;border-radius:3px;border:1.5px solid var(--navy);
-  background:var(--navy);color:var(--parch);cursor:pointer;
-  transition:background .15s;
-}
-.btn:hover{background:var(--navy-2)}
-.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy-3);font-weight:bold}
-.btn.gold:hover{background:var(--gold-2)}
-.btn.ghost{background:transparent;color:var(--navy);}
-.btn.ghost:hover{background:rgba(16,35,63,.06)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-
-/* ---------- results ---------- */
-.score{
+.card p{flex:1;font-size:.98rem}
+.card .go{
+  align-self:flex-start;margin-top:14px;
+  font-family:var(--body);font-size:.95rem;
   background:var(--navy);color:var(--parch);
-  padding:22px 20px;border-radius:3px;border-top:3px solid var(--gold);
-  margin:0 0 26px;
+  padding:11px 22px;border:1.5px solid var(--navy);border-radius:3px;
+  text-decoration:none;transition:background .15s;
 }
-.score .num{font-family:var(--display);font-size:2.4rem;font-weight:700;color:var(--gold-2);line-height:1}
-.score p{margin:8px 0 0;font-size:.95rem}
+.card .go:hover{background:var(--navy-2)}
+.card .go:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card.feature{border-top-color:var(--rust)}
+.card.feature .go{background:var(--gold);border-color:var(--gold);color:var(--navy-3);font-weight:bold}
+.card.feature .go:hover{background:var(--gold-2)}
+.card.soon{opacity:.72;background:var(--parch-2);border-top-color:rgba(200,162,74,.4)}
+.card.soon .go{background:transparent;color:var(--muted);border-color:rgba(16,35,63,.2);pointer-events:none}
 
-.rescard{
-  background:#fff;
-  border:1px solid rgba(16,35,63,.16);
-  border-radius:3px;
-  padding:18px 18px 16px;
-  margin:0 0 16px;
-}
-.rescard .q{font-family:var(--display);font-weight:700;font-size:1.05rem;margin:0 0 12px;line-height:1.35}
-.tag{
-  display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
-  font-weight:bold;padding:3px 9px;border-radius:2px;margin-bottom:10px;
-}
-.tag.ok{background:#e4efe8;color:var(--ok)}
-.tag.diff{background:#f4e6e3;color:var(--diff)}
-.tag.neutral{background:var(--parch-2);color:var(--muted)}
-.yours{font-size:.95rem;margin:0 0 12px}
-.yours b{color:var(--navy-2)}
-.refs{border-top:1px solid rgba(16,35,63,.12);padding-top:12px;margin-top:12px}
-.refs h4{
-  font-family:var(--body);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--muted);margin:0 0 6px;font-weight:bold;
-}
-.refs ul{margin:0 0 12px;padding-left:18px;font-size:.93rem}
-.refs li{margin-bottom:5px}
-.refs ul:last-child{margin-bottom:0}
+/* ================= meeting band ================= */
+.band{background:var(--navy-3);color:var(--parch);border-top:3px solid var(--gold)}
+.band h2{color:var(--parch)}
+.band .sec-head{color:var(--gold-2)}
+.meet{display:grid;gap:8px 40px;grid-template-columns:1fr}
+@media(min-width:720px){.meet{grid-template-columns:1fr 1fr}}
+.meet dl{margin:0}
+.meet dt{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);margin-bottom:3px}
+.meet dd{margin:0 0 18px;font-size:1.05rem}
+.band a{color:var(--gold-2)}
 
-/* ---------- tallies ---------- */
-.tally{margin-top:14px;border-top:1px solid rgba(16,35,63,.12);padding-top:12px}
-.tally h4{
-  font-family:var(--body);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--muted);margin:0 0 10px;font-weight:bold;
+/* ================= standard ================= */
+.standard{background:var(--parch-2)}
+.standard blockquote{
+  margin:0;border-left:3px solid var(--gold);padding-left:22px;max-width:40em;
+  font-family:var(--display);font-size:1.16rem;font-style:italic;line-height:1.5;
 }
-.trow{margin-bottom:9px;font-size:.88rem}
-.trow .lbl{display:flex;justify-content:space-between;gap:12px;margin-bottom:3px}
-.trow .lbl span:last-child{flex:none;font-weight:bold;color:var(--navy-2)}
-.tbar{height:7px;background:var(--parch-2);border-radius:4px;overflow:hidden}
-.tbar span{display:block;height:100%;background:var(--navy-2);width:0;transition:width .5s ease}
-.trow.mine .tbar span{background:var(--gold)}
-.trow.mine .lbl span:first-child::after{content:" \2190 your answer";color:var(--gold);font-weight:bold}
+.standard blockquote cite{
+  display:block;font-family:var(--body);font-style:normal;font-size:.78rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:14px;
+}
 
 footer{
-  background:var(--navy-3);color:rgba(246,240,226,.7);
-  padding:24px 0;font-size:.85rem;text-align:center;
-  border-top:3px solid var(--gold);
+  background:var(--navy);color:rgba(246,240,226,.75);
+  border-top:4px solid var(--gold);
+  padding:34px 0;font-size:.9rem;
 }
 footer a{color:var(--gold-2)}
+footer .fw{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
 </style>
 </head>
 <body>
 
-<header>
+<header class="mast">
   <div class="wrap">
-    <div class="idrow">
-      <a class="compass" href="../" aria-label="Guide to Truth Ministry home">
-        <img src="../img/icon-180.png" alt="" width="44" height="44">
-      </a>
-      <div>
-        <p class="eyebrow">Guide to Truth Ministry</p>
-        <h1>What Do We Believe?</h1>
-      </div>
-    </div>
+    <h1 class="banner">
+      <picture>
+        <source media="(max-width:640px)" srcset="img/banner-mobile.webp" type="image/webp">
+        <source media="(max-width:640px)" srcset="img/banner-mobile.png">
+        <source srcset="img/banner-wide.webp" type="image/webp">
+        <img src="img/banner-wide.png"
+             alt="Guide to Truth Ministry"
+             fetchpriority="high">
+      </picture>
+    </h1>
+
+    <p class="verse">
+      <span class="rule"></span>
+      To the law and to the testimony: if they speak not according to this word,
+      it is because there is no light in them.
+      <cite>Isaiah 8:20 &nbsp;&middot;&nbsp; King James Version</cite>
+    </p>
   </div>
 </header>
 
-<div class="progress" id="progress" hidden>
+<section>
   <div class="wrap">
-    <span class="badge" id="badge">Question 1</span>
-    <div class="bar"><span id="barfill"></span></div>
+    <p class="sec-head">Where to begin</p>
+    <h2>Follow the trail to the sanctuary</h2>
+    <div class="intro">
+      <p>The old chart above is not decoration. It is the method: a marked route, running
+        through rough country, ending at the sanctuary. Every study here works the same way &mdash;
+        let the Bible explain itself, then let history confirm it, and follow where it leads.</p>
+      <p>No shortcuts, no guesswork, and every claim carries a reference you can check for yourself.</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card feature">
+        <p class="kicker">Prophecy series</p>
+        <h3>The Book of Daniel</h3>
+        <p>A full study through Daniel &mdash; the great image, the four beasts, the little horn,
+          the 2300 days and the seventy weeks. Notes, slides and printable documents for every session.</p>
+        <a class="go" href="daniel-study/">Open the Daniel study</a>
+      </div>
+
+      <div class="card">
+        <p class="kicker">Anonymous &middot; about 7 minutes</p>
+        <h3>What Do We Believe?</h3>
+        <p>A short survey on the doctrines we hold. Answer honestly and privately, then see your
+          answers set beside Scripture and the Fundamental Beliefs, with the references given.
+          No name, no email, no login.</p>
+        <a class="go" href="survey/">Take the survey</a>
+      </div>
+
+      <div class="card soon">
+        <p class="kicker">In preparation</p>
+        <h3>The Book of Revelation</h3>
+        <p>The seven churches, the seals, the trumpets and the three angels' messages &mdash;
+          following the same method used in Daniel.</p>
+        <span class="go">Coming soon</span>
+      </div>
+
+      <div class="card soon">
+        <p class="kicker">In preparation</p>
+        <h3>Study sheets &amp; resources</h3>
+        <p>Standalone studies on single subjects &mdash; the sanctuary, the state of the dead,
+          preterism and futurism, and the Sabbath in history.</p>
+        <span class="go">Coming soon</span>
+      </div>
+
+    </div>
   </div>
-</div>
+</section>
 
-<main class="wrap">
-
-  <!-- ============ INTRO ============ -->
-  <section class="panel on" id="intro">
-    <p class="lead">This is a short, anonymous survey about what we believe. It takes about seven minutes.</p>
-
-    <div class="notice">
-      <h3>Your answers are anonymous</h3>
-      <ul>
-        <li>No name, no email, no login.</li>
-        <li>Only the date is recorded &mdash; not the time, and not your device or location.</li>
-        <li>Answers are stored together in one list. There is no way to trace a set of answers back to a person.</li>
-        <li>Overall percentages only appear once enough people have taken part.</li>
-      </ul>
+<section class="band">
+  <div class="wrap">
+    <p class="sec-head">Join us live</p>
+    <h2>Monday evenings, online</h2>
+    <div class="meet">
+      <dl>
+        <dt>When</dt>
+        <dd>Every Monday, 7:30&ndash;8:30 pm (New Zealand time)</dd>
+        <dt>Where</dt>
+        <dd>Google Meet &mdash; write for the link</dd>
+      </dl>
+      <dl>
+        <dt>Who it is for</dt>
+        <dd>Anyone willing to open a Bible and follow the evidence</dd>
+        <dt>Contact</dt>
+        <dd><a href="mailto:3ampresenttruth@gmail.com">3ampresenttruth@gmail.com</a></dd>
+      </dl>
     </div>
+  </div>
+</section>
 
-    <p>At the end you will see your own answers set beside Scripture and the Seventh-day Adventist Fundamental Beliefs, with references you can look up for yourself &mdash; and how the group has answered so far.</p>
-
-    <p class="small">Answer honestly. &ldquo;Not sure&rdquo; is a real answer and is just as useful as any other.</p>
-
-    <div class="row">
-      <button class="btn gold" id="start">Begin the survey</button>
-    </div>
-  </section>
-
-  <!-- ============ QUESTIONS (built by script) ============ -->
-  <section class="panel" id="quiz"></section>
-
-  <!-- ============ SENDING ============ -->
-  <section class="panel" id="sending">
-    <h2>Sending your answers&hellip;</h2>
-    <p class="small">One moment.</p>
-  </section>
-
-  <!-- ============ RESULTS ============ -->
-  <section class="panel" id="results">
-    <div class="score">
-      <div class="num" id="scorenum">&mdash;</div>
-      <p id="scoretext"></p>
-    </div>
-    <div id="rescards"></div>
-    <div class="row">
-      <button class="btn ghost" id="again">Start again</button>
-    </div>
-    <p class="small" style="margin-top:20px">Every reference below can be checked for yourself. Scripture quotations are from the King James Version.</p>
-  </section>
-
-</main>
+<section class="standard">
+  <div class="wrap">
+    <p class="sec-head">Our standard</p>
+    <blockquote>
+      Scripture first. The Spirit of Prophecy confirms; it never leads.
+      Every doctrine tested by a plain &ldquo;thus saith the Lord.&rdquo;
+      <cite>The rule this ministry works by</cite>
+    </blockquote>
+  </div>
+</section>
 
 <footer>
-  <div class="wrap">
-    Guide to Truth Ministry &nbsp;&middot;&nbsp; Stratford, Taranaki, New Zealand<br>
-    <a href="mailto:3ampresenttruth@gmail.com">3ampresenttruth@gmail.com</a> &nbsp;&middot;&nbsp;
-    <a href="../">Home</a>
+  <div class="wrap fw">
+    <span>Guide to Truth Ministry &middot; Stratford, Taranaki, New Zealand</span>
+    <span><a href="mailto:3ampresenttruth@gmail.com">3ampresenttruth@gmail.com</a></span>
   </div>
 </footer>
 
-<script>
-/* ============================================================
-   1. SETTINGS  —  paste your Apps Script web app URL below
-   ============================================================ */
-const ENDPOINT = "https://script.google.com/macros/s/AKfycbwHLrcfEjaSDB7Znpt8AzdSB1oXZ1W2iMRaPWtR6BHuyP7G0HhxVqRPERJv9xaXYyMhkw/exec";
-const MIN_TO_SHOW = 5;   // group percentages stay hidden until this many people have taken part
-
-/* ============================================================
-   2. QUESTIONS
-   Edit freely. To remove a question, delete its block.
-   type: "ad" = Agree / Disagree / Not sure   |   "mc" = multiple choice
-   aligned: the option value that matches Scripture + the 28 Fundamental Beliefs.
-            Use null where the Fundamental Beliefs do not settle the point —
-            that question is then shown for understanding, not scored.
-   ============================================================ */
-const AD = [
-  {v:"agree",  label:"Agree"},
-  {v:"disagree", label:"Disagree"},
-  {v:"unsure", label:"Not sure"}
-];
-
-const QUESTIONS = [
-{
-  id:"q01", topic:"Authority of Scripture", fb:"Fundamental Belief 1", type:"mc",
-  text:"Which statement comes closest to how you see the Bible?",
-  options:[
-    {v:"a", label:"The Bible alone is the rule of faith and practice. Every other writing, teacher and experience is tested by it."},
-    {v:"b", label:"The Bible together with the traditions and teaching authority of the church."},
-    {v:"c", label:"The Bible, but later revelation or new light can correct it."},
-    {v:"d", label:"The Bible contains God's word mixed with human error, so parts of it no longer apply."},
-    {v:"unsure", label:"Not sure"}
-  ],
-  aligned:"a",
-  summary:"Scripture is the standard by which everything else is measured. Nothing stands above it and nothing may correct it.",
-  bible:[
-    "Isaiah 8:20 &mdash; &ldquo;To the law and to the testimony: if they speak not according to this word, it is because there is no light in them.&rdquo;",
-    "2 Timothy 3:16&ndash;17 &mdash; all Scripture is given by inspiration of God.",
-    "2 Peter 1:20&ndash;21 &mdash; prophecy came not by the will of man.",
-    "Acts 17:11 &mdash; the Bereans searched the Scriptures daily."
-  ],
-  egw:[
-    "<i>The Great Controversy</i>, Introduction &mdash; the Bible is the standard of character and the test of experience.",
-    "<i>The Great Controversy</i>, ch. 37, &lsquo;The Scriptures a Safeguard&rsquo;."
-  ]
-},
-{
-  id:"q02", topic:"The Godhead", fb:"Fundamental Beliefs 2&ndash;5", type:"ad",
-  text:"There is one God: Father, Son and Holy Spirit &mdash; three co-eternal Persons.",
-  options:AD, aligned:"agree",
-  summary:"Scripture presents one God in three Persons, each fully divine and eternal.",
-  bible:[
-    "Matthew 28:19 &mdash; baptising in the name of the Father, and of the Son, and of the Holy Ghost.",
-    "2 Corinthians 13:14 &mdash; the grace of Christ, the love of God, the communion of the Holy Ghost.",
-    "John 1:1&ndash;3 &mdash; the Word was God, and all things were made by him.",
-    "Deuteronomy 6:4 &mdash; the Lord our God is one Lord."
-  ],
-  egw:[
-    "<i>Evangelism</i>, p. 615 &mdash; the three living Persons of the heavenly trio.",
-    "<i>The Desire of Ages</i>, ch. 1 &mdash; in Christ is life, original, unborrowed, underived."
-  ]
-},
-{
-  id:"q03", topic:"Creation", fb:"Fundamental Belief 6", type:"mc",
-  text:"How do you understand the creation account in Genesis 1?",
-  options:[
-    {v:"a", label:"Six literal, consecutive, twenty-four-hour days, followed by the Sabbath &mdash; a recent creation."},
-    {v:"b", label:"Six long ages or periods, each covering millions of years."},
-    {v:"c", label:"God used evolution over long ages and Genesis is a picture of it."},
-    {v:"d", label:"Genesis 1 is poetry and does not describe how creation actually happened."},
-    {v:"unsure", label:"Not sure"}
-  ],
-  aligned:"a",
-  summary:"The seventh-day Sabbath rests on a literal creation week. If the days are ages, the fourth commandment loses its foundation.",
-  bible:[
-    "Genesis 1:5 &mdash; the evening and the morning were the first day.",
-    "Exodus 20:11 &mdash; in six days the Lord made heaven and earth&hellip; and rested the seventh day.",
-    "Psalm 33:6, 9 &mdash; he spake, and it was done.",
-    "Hebrews 11:3 &mdash; the worlds were framed by the word of God."
-  ],
-  egw:[
-    "<i>Patriarchs and Prophets</i>, ch. 2, &lsquo;The Creation&rsquo; &mdash; each day was a literal day of twenty-four hours.",
-    "<i>Education</i>, ch. 15, &lsquo;Science and the Bible&rsquo;."
-  ]
-},
-{
-  id:"q04", topic:"State of the Dead", fb:"Fundamental Belief 26", type:"mc",
-  text:"What happens to a person when they die?",
-  options:[
-    {v:"a", label:"They sleep, unconscious, until the resurrection at Christ's return."},
-    {v:"b", label:"The soul goes straight to heaven or to hell at death."},
-    {v:"c", label:"The soul is naturally immortal and continues on in some conscious form."},
-    {v:"d", label:"The dead can communicate with the living."},
-    {v:"unsure", label:"Not sure"}
-  ],
-  aligned:"a",
-  summary:"Death is a sleep. Consciousness, thought and praise cease until Jesus calls the sleeping saints at the last trump.",
-  bible:[
-    "Ecclesiastes 9:5&ndash;6 &mdash; the dead know not any thing.",
-    "Psalm 146:4 &mdash; his breath goeth forth&hellip; in that very day his thoughts perish.",
-    "John 11:11&ndash;14 &mdash; Lazarus sleepeth&hellip; Lazarus is dead.",
-    "1 Thessalonians 4:16 &mdash; the dead in Christ shall rise first.",
-    "1 Timothy 6:15&ndash;16 &mdash; God only hath immortality."
-  ],
-  egw:[
-    "<i>The Great Controversy</i>, ch. 33, &lsquo;The First Great Deception&rsquo;.",
-    "<i>The Great Controversy</i>, ch. 34, &lsquo;Can Our Dead Speak to Us?&rsquo;"
-  ]
-},
-{
-  id:"q05", topic:"The Fate of the Wicked", fb:"Fundamental Belief 27", type:"ad",
-  text:"The wicked will be completely destroyed in the lake of fire, not tormented consciously for ever.",
-  options:AD, aligned:"agree",
-  summary:"The fire is eternal in its result, not in its duration. Sin and sinners are put out of existence, and the universe is clean.",
-  bible:[
-    "Malachi 4:1&ndash;3 &mdash; it shall leave them neither root nor branch&hellip; they shall be ashes.",
-    "Psalm 37:10, 20 &mdash; thou shalt diligently consider his place, and it shall not be.",
-    "Romans 6:23 &mdash; the wages of sin is death.",
-    "Obadiah 16 &mdash; they shall be as though they had not been.",
-    "Revelation 20:9 &mdash; fire came down from God out of heaven, and devoured them."
-  ],
-  egw:[
-    "<i>The Great Controversy</i>, ch. 42, &lsquo;The Controversy Ended&rsquo;.",
-    "<i>The Great Controversy</i>, ch. 33 &mdash; on the character of God and eternal torment."
-  ]
-},
-{
-  id:"q06", topic:"The Law of God", fb:"Fundamental Belief 19", type:"ad",
-  text:"The Ten Commandments are still binding on Christians today.",
-  options:AD, aligned:"agree",
-  summary:"Grace does not cancel the law. The law shows us our sin; grace pardons it and writes the law in the heart.",
-  bible:[
-    "Matthew 5:17&ndash;19 &mdash; I am not come to destroy, but to fulfil.",
-    "Romans 3:31 &mdash; we establish the law.",
-    "Romans 7:12 &mdash; the law is holy, and the commandment holy, and just, and good.",
-    "James 2:10&ndash;12 &mdash; the law of liberty.",
-    "Revelation 14:12 &mdash; here are they that keep the commandments of God, and the faith of Jesus."
-  ],
-  egw:[
-    "<i>The Great Controversy</i>, ch. 25, &lsquo;God's Law Immutable&rsquo;.",
-    "<i>Patriarchs and Prophets</i>, ch. 27, &lsquo;The Law Given to Israel&rsquo;."
-  ]
-},
-{
-  id:"q07", topic:"The Sabbath", fb:"Fundamental Belief 20", type:"mc",
-  text:"Which comes closest to your view of the Sabbath?",
-  options:[
-    {v:"a", label:"The seventh day, Saturday, is God's Sabbath and is binding on all people today."},
-    {v:"b", label:"Any one day in seven will do, as long as it is set apart."},
-    {v:"c", label:"The Sabbath was ceremonial and was abolished at the cross."},
-    {v:"d", label:"Sunday is now the Christian day of worship in place of the Sabbath."},
-    {v:"unsure", label:"Not sure"}
-  ],
-  aligned:"a",
-  summary:"The Sabbath was given at creation, before sin and before Israel, placed in the heart of the moral law, kept by Christ, and it continues into the new earth.",
-  bible:[
-    "Genesis 2:2&ndash;3 &mdash; God blessed the seventh day, and sanctified it.",
-    "Exodus 20:8&ndash;11 &mdash; remember the sabbath day, to keep it holy.",
-    "Mark 2:27&ndash;28 &mdash; the Son of man is Lord also of the sabbath.",
-    "Luke 4:16 &mdash; as his custom was, he went into the synagogue on the sabbath day.",
-    "Isaiah 66:22&ndash;23 &mdash; from one sabbath to another shall all flesh come to worship."
-  ],
-  egw:[
-    "<i>The Great Controversy</i>, ch. 25 &mdash; on the seal of God's law.",
-    "<i>Patriarchs and Prophets</i>, ch. 2 &mdash; the Sabbath instituted at creation."
-  ]
-},
-{
-  id:"q08", topic:"Sabbath in Practice", fb:"Fundamental Belief 20", type:"mc",
-  text:"On a normal Sabbath, which best describes your own practice?",
-  options:[
-    {v:"a", label:"I set the whole day apart &mdash; from sunset to sunset &mdash; for worship, rest, family and service."},
-    {v:"b", label:"I keep the church hours, and treat the rest of the day much like any other day."},
-    {v:"c", label:"It depends on the week &mdash; work, sport or shopping often take part of the day."},
-    {v:"d", label:"I do not keep the Sabbath in any particular way."},
-    {v:"unsure", label:"Prefer not to say"}
-  ],
-  aligned:"a",
-  summary:"The Sabbath is holy time, from evening to evening, kept as a delight rather than as a burden.",
-  bible:[
-    "Leviticus 23:32 &mdash; from even unto even, shall ye celebrate your sabbath.",
-    "Isaiah 58:13&ndash;14 &mdash; not doing thine own ways, nor finding thine own pleasure&hellip; then shalt thou delight thyself in the Lord.",
-    "Nehemiah 13:15&ndash;22 &mdash; buying and selling on the Sabbath rebuked.",
-    "Exodus 16:23 &mdash; preparation made the day before."
-  ],
-  egw:[
-    "<i>Testimonies for the Church</i>, vol. 6, section on Sabbath observance.",
-    "<i>The Adventist Home</i>, ch. 79, &lsquo;The Sabbath Welcome&rsquo;."
-  ]
-},
-{
-  id:"q09", topic:"The Sanctuary", fb:"Fundamental Belief 24", type:"mc",
-  text:"What do you understand happened in 1844?",
-  options:[
-    {v:"a", label:"Christ entered the Most Holy Place of the heavenly sanctuary and began the work of investigative judgment."},
-    {v:"b", label:"Something happened, but I could not explain what."},
-    {v:"c", label:"It is a symbol or an idea rather than a real event at a real date."},
-    {v:"d", label:"I do not accept the 1844 teaching."},
-    {v:"unsure", label:"Not sure"}
-  ],
-  aligned:"a",
-  summary:"Daniel 8:14 and the prophecy of the 2300 days lead to a real work begun in the heavenly sanctuary. This is the doctrine that gives the Advent movement its reason for existing.",
-  bible:[
-    "Daniel 8:14 &mdash; unto two thousand and three hundred days; then shall the sanctuary be cleansed.",
-    "Daniel 9:24&ndash;27 &mdash; the seventy weeks cut off, anchoring the date.",
-    "Hebrews 8:1&ndash;2 &mdash; a minister of the sanctuary, and of the true tabernacle.",
-    "Hebrews 9:23&ndash;24 &mdash; the heavenly things themselves purified.",
-    "Revelation 14:7 &mdash; the hour of his judgment is come.",
-    "Leviticus 16 &mdash; the Day of Atonement as the pattern."
-  ],
-  egw:[
-    "<i>The Great Controversy</i>, ch. 23, &lsquo;What Is the Sanctuary?&rsquo;",
-    "<i>The Great Controversy</i>, ch. 28, &lsquo;Facing Life's Record&rsquo;.",
-    "<i>Early Writings</i>, pp. 250&ndash;255 &mdash; the two apartments."
-  ]
-},
-{
-  id:"q10", topic:"The Spirit of Prophecy", fb:"Fundamental Belief 18", type:"mc",
-  text:"How do you regard the writings of Ellen G. White?",
-  options:[
-    {v:"a", label:"A genuine gift of prophecy &mdash; authoritative counsel, always subordinate to and tested by the Bible."},
-    {v:"b", label:"Helpful devotional writing, but not inspired."},
-    {v:"c", label:"Equal to Scripture."},
-    {v:"d", label:"I do not accept her as a prophet."},
-    {v:"e", label:"I have read very little of her writings."},
-    {v:"unsure", label:"Not sure"}
-  ],
-  aligned:"a",
-  summary:"The gift of prophecy is a mark of the remnant. It never replaces Scripture; it points back to it. Isaiah 8:20 remains the test.",
-  bible:[
-    "Revelation 12:17 &mdash; the remnant&hellip; have the testimony of Jesus Christ.",
-    "Revelation 19:10 &mdash; the testimony of Jesus is the spirit of prophecy.",
-    "Joel 2:28 &mdash; your sons and your daughters shall prophesy.",
-    "Amos 3:7 &mdash; he revealeth his secret unto his servants the prophets.",
-    "1 Thessalonians 5:19&ndash;21 &mdash; despise not prophesyings; prove all things.",
-    "Isaiah 8:20 &mdash; the test to be applied."
-  ],
-  egw:[
-    "<i>Colporteur Ministry</i>, p. 125 &mdash; a lesser light to lead men to the greater light (first published in the <i>Review and Herald</i>, 20 January 1903).",
-    "<i>Testimonies for the Church</i>, vol. 5, pp. 663&ndash;665 &mdash; on the purpose of the Testimonies."
-  ]
-},
-{
-  id:"q11", topic:"Salvation", fb:"Fundamental Belief 10", type:"mc",
-  text:"How is a person saved?",
-  options:[
-    {v:"a", label:"By grace, through faith in Christ alone. Obedience is the fruit of salvation, never the price of it."},
-    {v:"b", label:"By faith plus enough good works to earn acceptance."},
-    {v:"c", label:"By keeping the commandments faithfully."},
-    {v:"d", label:"Sincere people of any belief will be saved."},
-    {v:"unsure", label:"Not sure"}
-  ],
-  aligned:"a",
-  summary:"Salvation is a gift. Works never buy it, but a saved person is changed and begins to obey.",
-  bible:[
-    "Ephesians 2:8&ndash;10 &mdash; by grace are ye saved through faith&hellip; created in Christ Jesus unto good works.",
-    "Romans 3:24&ndash;28 &mdash; justified freely by his grace.",
-    "Titus 3:5 &mdash; not by works of righteousness which we have done.",
-    "John 14:15 &mdash; if ye love me, keep my commandments."
-  ],
-  egw:[
-    "<i>Steps to Christ</i>, ch. 7, &lsquo;The Test of Discipleship&rsquo;.",
-    "<i>Christ's Object Lessons</i>, ch. 24, &lsquo;Without a Wedding Garment&rsquo;."
-  ]
-},
-{
-  id:"q12", topic:"Overcoming Sin", fb:"Fundamental Belief 11", type:"mc",
-  text:"Can a Christian gain victory over known, deliberate sin in this life?",
-  options:[
-    {v:"a", label:"Yes &mdash; through Christ's power, a believer can stop practising known sin. Christ never asks what He does not supply."},
-    {v:"b", label:"No &mdash; we go on sinning daily until Jesus comes, and grace simply covers it."},
-    {v:"c", label:"Yes, but by our own effort and discipline."},
-    {v:"d", label:"The question does not really matter."},
-    {v:"unsure", label:"Not sure"}
-  ],
-  aligned:"a",
-  summary:"Scripture never treats sin as unavoidable for the believer. The power is Christ's, not ours, but the victory is real.",
-  bible:[
-    "1 John 3:6&ndash;9 &mdash; whosoever abideth in him sinneth not.",
-    "Romans 6:14 &mdash; sin shall not have dominion over you.",
-    "Jude 24 &mdash; able to keep you from falling.",
-    "1 Corinthians 10:13 &mdash; a way to escape, that ye may be able to bear it.",
-    "Revelation 3:21 &mdash; to him that overcometh will I grant to sit with me in my throne.",
-    "Philippians 4:13 &mdash; I can do all things through Christ which strengtheneth me."
-  ],
-  egw:[
-    "<i>Christ's Object Lessons</i>, ch. 5, &lsquo;First the Blade, Then the Ear&rsquo; &mdash; on Christ waiting to see His image reflected in His people.",
-    "<i>The Desire of Ages</i>, ch. 34, &lsquo;The Invitation&rsquo;.",
-    "<i>Steps to Christ</i>, ch. 6, &lsquo;Faith and Acceptance&rsquo;."
-  ],
-  note:"Dennis Priebe's <i>Face to Face With the Real Gospel</i> and <i>Sin, Salvation and Sanctification</i> deal with this question at length, showing that a right definition of sin decides how a person answers here."
-},
-{
-  id:"q13", topic:"The Human Nature of Christ", fb:"Not settled by the 28", type:"mc",
-  text:"When Christ became man, what nature did He take?",
-  options:[
-    {v:"a", label:"The fallen nature of man after four thousand years of sin, yet He never sinned."},
-    {v:"b", label:"The unfallen nature Adam had before he sinned."},
-    {v:"c", label:"A nature unlike ours in every way, so that His victory is not a pattern for us."},
-    {v:"unsure", label:"Not sure"}
-  ],
-  aligned:null,
-  summary:"The Fundamental Beliefs affirm that Christ was truly God and truly man, without sin, but they do not settle the pre-fall or post-fall question. Sincere Adventists differ here. The texts below are the ones the discussion turns on.",
-  bible:[
-    "Hebrews 2:14&ndash;17 &mdash; in all things it behoved him to be made like unto his brethren.",
-    "Hebrews 4:15 &mdash; tempted like as we are, yet without sin.",
-    "Romans 8:3 &mdash; in the likeness of sinful flesh.",
-    "Galatians 4:4 &mdash; made of a woman, made under the law.",
-    "Luke 1:35 &mdash; that holy thing which shall be born of thee."
-  ],
-  egw:[
-    "<i>The Desire of Ages</i>, ch. 1, &lsquo;God With Us&rsquo;.",
-    "<i>The Desire of Ages</i>, ch. 12, &lsquo;The Temptation&rsquo;.",
-    "<i>Medical Ministry</i>, p. 181 &mdash; on the sinless nature of Christ, a caution against going too far either way."
-  ]
-},
-{
-  id:"q14", topic:"The Second Coming", fb:"Fundamental Belief 25", type:"ad",
-  text:"Christ's return will be literal, personal, visible and seen by the whole world.",
-  options:AD, aligned:"agree",
-  summary:"The Second Coming is an event, not a feeling and not a private arrival. Every eye will see Him.",
-  bible:[
-    "Acts 1:9&ndash;11 &mdash; this same Jesus&hellip; shall so come in like manner as ye have seen him go.",
-    "Matthew 24:27, 30 &mdash; as the lightning cometh out of the east&hellip; they shall see the Son of man coming.",
-    "Revelation 1:7 &mdash; every eye shall see him.",
-    "1 Thessalonians 4:16&ndash;17 &mdash; with a shout, with the voice of the archangel, and with the trump of God."
-  ],
-  egw:[
-    "<i>The Great Controversy</i>, ch. 40, &lsquo;God's People Delivered&rsquo;.",
-    "<i>The Desire of Ages</i>, ch. 87, &lsquo;To My Father, and Your Father&rsquo;."
-  ]
-},
-{
-  id:"q15", topic:"The Secret Rapture", fb:"Fundamental Belief 25", type:"ad",
-  text:"Before the tribulation, the righteous will be taken away secretly, and the rest of the world will be left behind without knowing what happened.",
-  options:AD, aligned:"disagree",
-  summary:"Scripture describes a coming that is loud, visible and worldwide. A secret rapture followed by a second chance is a nineteenth-century idea, not a Bible teaching.",
-  bible:[
-    "1 Thessalonians 4:16 &mdash; with a shout&hellip; and with the trump of God &mdash; nothing secret.",
-    "Matthew 24:26&ndash;27 &mdash; believe it not&hellip; as the lightning shineth.",
-    "2 Peter 3:10 &mdash; the elements shall melt with fervent heat.",
-    "Revelation 6:14&ndash;17 &mdash; the great day of his wrath is come."
-  ],
-  egw:[
-    "<i>The Great Controversy</i>, ch. 20, &lsquo;A Great Religious Awakening&rsquo;.",
-    "<i>The Great Controversy</i>, ch. 39, &lsquo;The Time of Trouble&rsquo; &mdash; the saints pass through it, not around it."
-  ]
-},
-{
-  id:"q16", topic:"The Millennium", fb:"Fundamental Belief 27", type:"mc",
-  text:"Where are the redeemed during the thousand years of Revelation 20?",
-  options:[
-    {v:"a", label:"In heaven with Christ, while the earth lies desolate and Satan is bound to it."},
-    {v:"b", label:"Reigning on a restored earth with Christ ruling from Jerusalem."},
-    {v:"c", label:"The thousand years is only a symbol of the church age."},
-    {v:"unsure", label:"Not sure"}
-  ],
-  aligned:"a",
-  summary:"Jesus takes His people to the Father's house. The earth is left empty for a thousand years, and the wicked are raised only at the end of it.",
-  bible:[
-    "John 14:1&ndash;3 &mdash; I will come again, and receive you unto myself.",
-    "Revelation 20:1&ndash;6 &mdash; the rest of the dead lived not again until the thousand years were finished.",
-    "Jeremiah 4:23&ndash;27 &mdash; I beheld the earth, and, lo, it was without form, and void.",
-    "Revelation 21:2 &mdash; the holy city coming down at the end."
-  ],
-  egw:[
-    "<i>The Great Controversy</i>, ch. 41, &lsquo;Desolation of the Earth&rsquo;.",
-    "<i>The Great Controversy</i>, ch. 42, &lsquo;The Controversy Ended&rsquo;."
-  ]
-},
-{
-  id:"q17", topic:"The Remnant and Its Mission", fb:"Fundamental Belief 13", type:"ad",
-  text:"The Seventh-day Adventist Church is God's remnant church, raised up to carry the three angels' messages of Revelation 14 to the world.",
-  options:AD, aligned:"agree",
-  summary:"The remnant is identified by two marks: keeping the commandments of God and having the testimony of Jesus. Its work is the message of Revelation 14, ending with the call of Revelation 18.",
-  bible:[
-    "Revelation 12:17 &mdash; the remnant&hellip; which keep the commandments of God, and have the testimony of Jesus Christ.",
-    "Revelation 14:6&ndash;12 &mdash; the everlasting gospel&hellip; to every nation, and kindred, and tongue, and people.",
-    "Revelation 18:1&ndash;4 &mdash; come out of her, my people.",
-    "Isaiah 58:12 &mdash; the repairer of the breach."
-  ],
-  egw:[
-    "<i>Testimonies for the Church</i>, vol. 9, ch. 1, &lsquo;The Last Crisis&rsquo;.",
-    "<i>Testimonies to Ministers and Gospel Workers</i>, p. 58 &mdash; on the church as the object of God's supreme regard."
-  ]
-},
-{
-  id:"q18", topic:"The Body as God's Temple", fb:"Fundamental Belief 22", type:"mc",
-  text:"How do you view the health message?",
-  options:[
-    {v:"a", label:"It is part of the gospel &mdash; the body belongs to God, so what I eat and drink is a matter of conscience before Him."},
-    {v:"b", label:"Good advice worth following, but not a spiritual matter."},
-    {v:"c", label:"A personal preference that should not be taught from the pulpit."},
-    {v:"d", label:"Legalism."},
-    {v:"unsure", label:"Not sure"}
-  ],
-  aligned:"a",
-  summary:"The clean and unclean distinction predates Sinai, and the body is called the temple of the Holy Ghost. Health is not salvation, but it is not a side issue either.",
-  bible:[
-    "1 Corinthians 6:19&ndash;20 &mdash; your body is the temple of the Holy Ghost&hellip; glorify God in your body.",
-    "1 Corinthians 10:31 &mdash; whether therefore ye eat, or drink&hellip; do all to the glory of God.",
-    "Leviticus 11 and Deuteronomy 14 &mdash; clean and unclean.",
-    "Genesis 7:2 &mdash; clean beasts named before the flood.",
-    "3 John 2 &mdash; that thou mayest prosper and be in health."
-  ],
-  egw:[
-    "<i>The Ministry of Healing</i>, ch. 22, &lsquo;Diet and Health&rsquo;.",
-    "<i>Counsels on Diet and Foods</i>, section 1 &mdash; on health reform as the right arm of the message."
-  ]
-},
-{
-  id:"q19", topic:"Stewardship", fb:"Fundamental Belief 21", type:"mc",
-  text:"What is your practice regarding tithe?",
-  options:[
-    {v:"a", label:"I return a faithful tithe &mdash; a tenth of my increase &mdash; regularly."},
-    {v:"b", label:"I give when I can, but not a set tenth."},
-    {v:"c", label:"I believe tithing belonged to the old covenant."},
-    {v:"d", label:"I do not give regularly."},
-    {v:"unsure", label:"Prefer not to say"}
-  ],
-  aligned:"a",
-  summary:"The tithe is holy unto the Lord and predates the law of Moses. Christ affirmed it while rebuking those who tithed and neglected mercy.",
-  bible:[
-    "Genesis 14:20 &mdash; Abram gave him tithes of all.",
-    "Leviticus 27:30 &mdash; the tithe&hellip; is the Lord's: it is holy unto the Lord.",
-    "Malachi 3:8&ndash;10 &mdash; bring ye all the tithes into the storehouse.",
-    "Matthew 23:23 &mdash; these ought ye to have done, and not to leave the other undone."
-  ],
-  egw:[
-    "<i>Counsels on Stewardship</i>, section 2, &lsquo;The Lord's Tithe&rsquo;.",
-    "<i>Patriarchs and Prophets</i>, ch. 51, &lsquo;The Tithe and the Offerings&rsquo;."
-  ]
-},
-{
-  id:"q20", topic:"Church Leadership", fb:"Not addressed by the 28", type:"mc",
-  text:"On the ordination of women as pastors and elders, which is closest to your view?",
-  options:[
-    {v:"a", label:"Scripture reserves the ordained pastoral and eldership office for men, while women serve in every other line of gospel work."},
-    {v:"b", label:"Scripture allows women to be ordained as pastors and elders."},
-    {v:"c", label:"Scripture does not address it, so it is a matter for each region to decide."},
-    {v:"unsure", label:"Not sure"}
-  ],
-  aligned:null,
-  summary:"The 28 Fundamental Beliefs do not address this, so it is not scored here. The texts below are the ones the discussion turns on. This question is included only to understand where the congregation stands.",
-  bible:[
-    "1 Timothy 2:11&ndash;14 &mdash; Paul's reason drawn from creation order, not culture.",
-    "1 Timothy 3:1&ndash;7 &mdash; a bishop&hellip; the husband of one wife.",
-    "Titus 1:5&ndash;9 &mdash; ordain elders in every city&hellip; the husband of one wife.",
-    "1 Corinthians 14:34&ndash;35 &mdash; read alongside 1 Corinthians 11:5, where women pray and prophesy.",
-    "Joel 2:28&ndash;29 &mdash; the Spirit poured out on sons and daughters, handmaids and servants."
-  ],
-  egw:[
-    "<i>The Acts of the Apostles</i>, ch. 9, &lsquo;The Seven Deacons&rsquo; &mdash; on the laying on of hands.",
-    "<i>Testimonies for the Church</i>, vol. 6, section on women in gospel labour."
-  ],
-  note:"Pastors Stephen Bohr (<i>Secrets Unsealed</i>) and Randy Skeete have both dealt with this subject at length from Scripture and the Spirit of Prophecy."
-}
-];
-
-/* ============================================================
-   3. ENGINE — no need to edit below this line
-   ============================================================ */
-const $ = s => document.querySelector(s);
-const answers = {};
-let idx = 0;
-let tallies = null;
-
-const panels = {
-  intro: $("#intro"), quiz: $("#quiz"), sending: $("#sending"), results: $("#results")
-};
-function show(name){
-  Object.values(panels).forEach(p => p.classList.remove("on"));
-  panels[name].classList.add("on");
-  $("#progress").hidden = (name !== "quiz");
-  window.scrollTo({top:0, behavior:"instant"});
-}
-
-function esc(s){ return String(s); }
-
-function renderQuestion(){
-  const q = QUESTIONS[idx];
-  $("#badge").textContent = "Question " + (idx+1) + " of " + QUESTIONS.length;
-  $("#barfill").style.width = ((idx)/QUESTIONS.length*100) + "%";
-
-  const opts = q.options.map((o,i) =>
-    `<li><button class="opt${answers[q.id]===o.v?" picked":""}" data-v="${o.v}">
-       <span class="key">${String.fromCharCode(65+i)}</span>${esc(o.label)}
-     </button></li>`).join("");
-
-  const isLast = idx === QUESTIONS.length - 1;
-  panels.quiz.innerHTML = `
-    <p class="topic">${q.topic}</p>
-    <h2>${esc(q.text)}</h2>
-    <ul class="opts">${opts}</ul>
-    <div class="row">
-      ${idx>0 ? '<button class="btn ghost" id="back">Back</button>' : ''}
-      <button class="btn gold" id="next" ${answers[q.id]?'':'disabled'}>
-        ${isLast ? 'See my results' : 'Next'}
-      </button>
-    </div>`;
-
-  panels.quiz.querySelectorAll(".opt").forEach(b => {
-    b.addEventListener("click", () => {
-      answers[q.id] = b.dataset.v;
-      panels.quiz.querySelectorAll(".opt").forEach(x => x.classList.remove("picked"));
-      b.classList.add("picked");
-      $("#next").disabled = false;
-    });
-  });
-  const back = $("#back");
-  if (back) back.addEventListener("click", () => { idx--; renderQuestion(); });
-  $("#next").addEventListener("click", () => {
-    if (idx < QUESTIONS.length - 1){ idx++; renderQuestion(); }
-    else finish();
-  });
-}
-
-async function finish(){
-  show("sending");
-  await send();
-  tallies = await getTallies();
-  renderResults();
-  show("results");
-}
-
-async function send(){
-  if (ENDPOINT.indexOf("PASTE_YOUR") === 0) return;
-  try{
-    await fetch(ENDPOINT, {
-      method:"POST",
-      headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body: JSON.stringify({answers:answers})
-    });
-  }catch(e){ /* results still shown; nothing is lost to the person */ }
-}
-
-async function getTallies(){
-  if (ENDPOINT.indexOf("PASTE_YOUR") === 0) return null;
-  try{
-    const r = await fetch(ENDPOINT + "?action=tallies", {method:"GET"});
-    return await r.json();
-  }catch(e){ return null; }
-}
-
-function labelFor(q, v){
-  const o = q.options.find(x => x.v === v);
-  return o ? o.label : "&mdash;";
-}
-
-function renderResults(){
-  const scored = QUESTIONS.filter(q => q.aligned);
-  const hits = scored.filter(q => answers[q.id] === q.aligned).length;
-  $("#scorenum").innerHTML = hits + " of " + scored.length;
-  $("#scoretext").textContent =
-    "of the scored questions, your answer matched Scripture and the Fundamental Beliefs. " +
-    "Read through the references below \u2014 they matter far more than the number.";
-
-  const enough = tallies && tallies.total >= MIN_TO_SHOW;
-
-  $("#rescards").innerHTML = QUESTIONS.map(q => {
-    const mine = answers[q.id];
-    let tag;
-    if (!q.aligned) tag = '<span class="tag neutral">Not scored</span>';
-    else if (mine === q.aligned) tag = '<span class="tag ok">In harmony</span>';
-    else tag = '<span class="tag diff">Worth studying</span>';
-
-    let tallyHtml = "";
-    if (enough && tallies.counts && tallies.counts[q.id]){
-      const c = tallies.counts[q.id];
-      const tot = Object.values(c).reduce((a,b) => a+b, 0) || 1;
-      tallyHtml = `<div class="tally"><h4>How the group answered (${tot} ${tot===1?'response':'responses'})</h4>` +
-        q.options.map(o => {
-          const n = c[o.v] || 0;
-          const pct = Math.round(n/tot*100);
-          return `<div class="trow${o.v===mine?' mine':''}">
-            <div class="lbl"><span>${esc(o.label)}</span><span>${pct}%</span></div>
-            <div class="tbar"><span style="width:${pct}%"></span></div>
-          </div>`;
-        }).join("") + `</div>`;
-    } else if (tallies){
-      tallyHtml = `<div class="tally"><h4>How the group answered</h4>
-        <p class="small" style="margin:0">Percentages appear once at least ${MIN_TO_SHOW} people have taken part. This protects everyone's anonymity.</p></div>`;
-    }
-
-    return `<div class="rescard">
-      <p class="topic">${q.topic} &nbsp;&middot;&nbsp; ${q.fb}</p>
-      ${tag}
-      <p class="q">${esc(q.text)}</p>
-      <p class="yours">Your answer: <b>${labelFor(q, mine)}</b></p>
-      <p style="margin:0 0 4px">${q.summary}</p>
-      ${q.note ? `<p class="small" style="margin-top:10px">${q.note}</p>` : ''}
-      <div class="refs">
-        <h4>Scripture</h4>
-        <ul>${q.bible.map(b => `<li>${b}</li>`).join("")}</ul>
-        <h4>Spirit of Prophecy</h4>
-        <ul>${q.egw.map(e => `<li>${e}</li>`).join("")}</ul>
-      </div>
-      ${tallyHtml}
-    </div>`;
-  }).join("");
-
-  requestAnimationFrame(() => {
-    document.querySelectorAll(".tbar span").forEach(el => {
-      const w = el.style.width; el.style.width = "0"; requestAnimationFrame(() => el.style.width = w);
-    });
-  });
-}
-
-$("#start").addEventListener("click", () => { idx = 0; show("quiz"); renderQuestion(); });
-$("#again").addEventListener("click", () => { location.reload(); });
-</script>
 </body>
 </html>
