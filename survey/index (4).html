@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>What Do We Believe? &mdash; Guide to Truth Ministry</title>
+<link rel="icon" href="../img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#10243f;
+  --navy-2:#1b3a61;
+  --navy-3:#0a1729;
+  --gold:#c8a24a;
+  --gold-2:#e3c67f;
+  --parch:#f6f0e2;
+  --parch-2:#efe6d2;
+  --ink:#2a2620;
+  --muted:#6d6455;
+  --ok:#2f6b46;
+  --diff:#8c3a2e;
+  --display:"Playfair Display",Cambria,Georgia,serif;
+  --body:Cambria,Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--parch);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.6;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+
+/* ---------- header ---------- */
+header{
+  background:var(--navy);
+  color:var(--parch);
+  padding:22px 0 20px;
+  border-bottom:3px solid var(--gold);
+}
+header .idrow{display:flex;align-items:center;gap:13px}
+header .compass{
+  flex:none;display:block;width:44px;height:44px;border-radius:50%;
+  border:1px solid rgba(200,162,74,.4);
+}
+header .compass img{display:block;width:100%;height:100%;border-radius:50%}
+header .compass:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header .eyebrow{
+  font-family:var(--body);
+  font-size:.72rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold-2);
+  margin:0 0 4px;
+}
+header h1{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:1.55rem;
+  line-height:1.2;
+  margin:0;
+}
+
+/* ---------- progress ---------- */
+.progress{
+  position:sticky;top:0;z-index:10;
+  background:var(--parch);
+  border-bottom:1px solid rgba(16,35,63,.14);
+  padding:10px 0 9px;
+}
+.progress .wrap{display:flex;align-items:center;gap:12px}
+.badge{
+  flex:none;
+  background:var(--gold);
+  color:var(--navy-3);
+  font-family:var(--body);
+  font-weight:bold;
+  font-size:.78rem;
+  letter-spacing:.04em;
+  padding:3px 10px;
+  border-radius:2px;
+  white-space:nowrap;
+}
+.secname{
+  flex:1;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.bar{flex:none;width:80px;height:3px;background:rgba(16,35,63,.14);border-radius:2px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--gold);width:0;transition:width .35s ease}
+
+/* ---------- panels ---------- */
+main{padding:26px 0 60px}
+.panel{display:none}
+.panel.on{display:block;animation:rise .32s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .panel.on{animation:none}
+  .bar span{transition:none}
+}
+
+h2{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.28;margin:0 0 14px}
+h3{font-family:var(--display);font-weight:700;font-size:1.08rem;margin:0 0 8px}
+p{margin:0 0 14px}
+.lead{font-size:1.03rem}
+.small{font-size:.88rem;color:var(--muted)}
+
+.topic{
+  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--navy-2);font-weight:bold;margin:0 0 10px;
+}
+
+/* ---------- notice ---------- */
+.notice{
+  background:var(--parch-2);
+  border-left:4px solid var(--gold);
+  padding:16px 18px;
+  margin:0 0 22px;
+}
+.notice h3{margin-bottom:6px}
+.notice ul{margin:0;padding-left:20px}
+.notice li{margin-bottom:5px}
+
+/* ---------- options ---------- */
+.opts{list-style:none;margin:0 0 22px;padding:0}
+.opts li{margin-bottom:10px}
+.opt{
+  display:block;width:100%;text-align:left;
+  font-family:var(--body);font-size:1rem;line-height:1.45;
+  background:#fff;
+  color:var(--ink);
+  border:1.5px solid rgba(16,35,63,.2);
+  border-radius:3px;
+  padding:14px 16px;
+  cursor:pointer;
+  transition:border-color .15s, background .15s;
+}
+.opt:hover{border-color:var(--gold)}
+.opt:focus-visible{outline:3px solid var(--navy-2);outline-offset:2px}
+.opt.picked{border-color:var(--gold);background:#fffdf5;box-shadow:inset 3px 0 0 var(--gold)}
+.opt .key{
+  font-weight:bold;color:var(--navy-2);margin-right:8px;
+}
+
+/* ---------- buttons ---------- */
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.btn{
+  font-family:var(--body);font-size:1rem;
+  padding:13px 26px;border-radius:3px;border:1.5px solid var(--navy);
+  background:var(--navy);color:var(--parch);cursor:pointer;
+  transition:background .15s;
+}
+.btn:hover{background:var(--navy-2)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy-3);font-weight:bold}
+.btn.gold:hover{background:var(--gold-2)}
+.btn.ghost{background:transparent;color:var(--navy);}
+.btn.ghost:hover{background:rgba(16,35,63,.06)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* ---------- results ---------- */
+.score{
+  background:var(--navy);color:var(--parch);
+  padding:22px 20px;border-radius:3px;border-top:3px solid var(--gold);
+  margin:0 0 26px;
+}
+.score .num{font-family:var(--display);font-size:2.4rem;font-weight:700;color:var(--gold-2);line-height:1}
+.score p{margin:8px 0 0;font-size:.95rem}
+
+.rescard{
+  background:#fff;
+  border:1px solid rgba(16,35,63,.16);
+  border-radius:3px;
+  padding:18px 18px 16px;
+  margin:0 0 16px;
+}
+.rescard .q{font-family:var(--display);font-weight:700;font-size:1.05rem;margin:0 0 12px;line-height:1.35}
+.tag{
+  display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  font-weight:bold;padding:3px 9px;border-radius:2px;margin-bottom:10px;
+}
+.tag.ok{background:#e4efe8;color:var(--ok)}
+.tag.diff{background:#f4e6e3;color:var(--diff)}
+.tag.neutral{background:var(--parch-2);color:var(--muted)}
+.yours{font-size:.95rem;margin:0 0 12px}
+.yours b{color:var(--navy-2)}
+.refs{border-top:1px solid rgba(16,35,63,.12);padding-top:12px;margin-top:12px}
+.refs h4{
+  font-family:var(--body);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 6px;font-weight:bold;
+}
+.refs ul{margin:0 0 12px;padding-left:18px;font-size:.93rem}
+.refs li{margin-bottom:5px}
+.refs ul:last-child{margin-bottom:0}
+
+.secblock{margin:0 0 34px}
+.sechead{
+  display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+  border-bottom:2px solid var(--gold);padding-bottom:7px;margin:0 0 16px;
+}
+.sechead h3{
+  font-family:var(--display);font-weight:700;font-size:1.18rem;margin:0;color:var(--navy);
+}
+.secscore{
+  flex:none;font-size:.8rem;font-weight:bold;letter-spacing:.06em;
+  color:var(--navy-2);background:var(--parch-2);padding:3px 10px;border-radius:2px;
+}
+
+/* ---------- tallies ---------- */
+.tally{margin-top:14px;border-top:1px solid rgba(16,35,63,.12);padding-top:12px}
+.tally h4{
+  font-family:var(--body);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 10px;font-weight:bold;
+}
+.trow{margin-bottom:9px;font-size:.88rem}
+.trow .lbl{display:flex;justify-content:space-between;gap:12px;margin-bottom:3px}
+.trow .lbl span:last-child{flex:none;font-weight:bold;color:var(--navy-2)}
+.tbar{height:7px;background:var(--parch-2);border-radius:4px;overflow:hidden}
+.tbar span{display:block;height:100%;background:var(--navy-2);width:0;transition:width .5s ease}
+.trow.mine .tbar span{background:var(--gold)}
+.trow.mine .lbl span:first-child::after{content:" \2190 your answer";color:var(--gold);font-weight:bold}
+
+footer{
+  background:var(--navy-3);color:rgba(246,240,226,.7);
+  padding:24px 0;font-size:.85rem;text-align:center;
+  border-top:3px solid var(--gold);
+}
+footer a{color:var(--gold-2)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="idrow">
+      <a class="compass" href="../" aria-label="Guide to Truth Ministry home">
+        <img src="../img/icon-180.png" alt="" width="44" height="44">
+      </a>
+      <div>
+        <p class="eyebrow">Guide to Truth Ministry</p>
+        <h1>What Do We Believe?</h1>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="progress" id="progress" hidden>
+  <div class="wrap">
+    <span class="badge" id="badge">1 / 27</span>
+    <span class="secname" id="section"></span>
+    <div class="bar"><span id="barfill"></span></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ============ INTRO ============ -->
+  <section class="panel on" id="intro">
+    <p class="lead">This is a short, anonymous survey about what we believe. It takes about seven minutes.</p>
+
+    <div class="notice">
+      <h3>Your answers are anonymous</h3>
+      <ul>
+        <li>No name, no email, no login.</li>
+        <li>Only the date is recorded &mdash; not the time, and not your device or location.</li>
+        <li>Answers are stored together in one list. There is no way to trace a set of answers back to a person.</li>
+        <li>Overall percentages only appear once enough people have taken part.</li>
+      </ul>
+    </div>
+
+    <p>At the end you will see your own answers set beside Scripture and the Seventh-day Adventist Fundamental Beliefs, with references you can look up for yourself &mdash; and how the group has answered so far.</p>
+
+    <p class="small">Answer honestly. &ldquo;Not sure&rdquo; is a real answer and is just as useful as any other.</p>
+
+    <div class="row">
+      <button class="btn gold" id="start">Begin the survey</button>
+    </div>
+  </section>
+
+  <!-- ============ QUESTIONS (built by script) ============ -->
+  <section class="panel" id="quiz"></section>
+
+  <!-- ============ SENDING ============ -->
+  <section class="panel" id="sending">
+    <h2>Sending your answers&hellip;</h2>
+    <p class="small">One moment.</p>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="panel" id="results">
+    <div class="score">
+      <div class="num" id="scorenum">&mdash;</div>
+      <p id="scoretext"></p>
+    </div>
+    <div id="rescards"></div>
+    <div class="row">
+      <button class="btn ghost" id="again">Start again</button>
+    </div>
+    <p class="small" style="margin-top:20px">Every reference below can be checked for yourself. Scripture quotations are from the King James Version.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Guide to Truth Ministry &nbsp;&middot;&nbsp; Stratford, Taranaki, New Zealand<br>
+    <a href="mailto:3ampresenttruth@gmail.com">3ampresenttruth@gmail.com</a> &nbsp;&middot;&nbsp;
+    <a href="../">Home</a>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   1. SETTINGS  —  paste your Apps Script web app URL below
+   ============================================================ */
+const ENDPOINT = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+const MIN_TO_SHOW = 5;   // group percentages stay hidden until this many people have taken part
+
+/* ============================================================
+   2. QUESTIONS
+   Edit freely. To remove a question, delete its block.
+   type: "ad" = Agree / Disagree / Not sure   |   "mc" = multiple choice
+   aligned: the option value that matches Scripture + the 28 Fundamental Beliefs.
+            Use null where the Fundamental Beliefs do not settle the point —
+            that question is then shown for understanding, not scored.
+   ============================================================ */
+const QUESTIONS = [
+
+/* ============ A. SCRIPTURE AND AUTHORITY ============ */
+{
+  id:"q01", section:"Scripture and authority", topic:"The rule of faith", fb:"Fundamental Belief 1",
+  text:"Which statement comes closest to how you see the Bible?",
+  options:[
+    {v:"bible_plus_tradition", label:"The Bible together with the traditions and teaching authority of the church."},
+    {v:"bible_with_error", label:"The Bible contains God's word mixed with human error, so parts of it no longer apply."},
+    {v:"sola_scriptura", label:"The Bible alone is the rule of faith and practice. Every other writing, teacher and experience is tested by it."},
+    {v:"bible_plus_new_light", label:"The Bible, but later revelation or new light can correct it."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"sola_scriptura",
+  summary:"Scripture is the standard by which everything else is measured. Nothing stands above it and nothing may correct it.",
+  bible:[
+    "Isaiah 8:20 &mdash; &ldquo;To the law and to the testimony: if they speak not according to this word, it is because there is no light in them.&rdquo;",
+    "2 Timothy 3:16&ndash;17 &mdash; all Scripture is given by inspiration of God.",
+    "2 Peter 1:20&ndash;21 &mdash; prophecy came not by the will of man.",
+    "Acts 17:11 &mdash; the Bereans searched the Scriptures daily."
+  ],
+  egw:[
+    "<i>The Great Controversy</i>, Introduction &mdash; the Bible is the standard of character and the test of experience.",
+    "<i>The Great Controversy</i>, ch. 37, &lsquo;The Scriptures a Safeguard&rsquo;."
+  ]
+},
+{
+  id:"q02", section:"Scripture and authority", topic:"The Spirit of Prophecy", fb:"Fundamental Belief 18",
+  text:"How do you regard the writings of Ellen G. White?",
+  options:[
+    {v:"devotional_only", label:"Helpful devotional writing, but not inspired."},
+    {v:"genuine_gift", label:"A genuine gift of prophecy &mdash; authoritative counsel, always subordinate to and tested by the Bible."},
+    {v:"reject", label:"I do not accept her as a prophet."},
+    {v:"equal_scripture", label:"Equal to Scripture."},
+    {v:"read_little", label:"I have read very little of her writings."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"genuine_gift",
+  summary:"The gift of prophecy is a mark of the remnant. It never replaces Scripture; it points back to it. Isaiah 8:20 remains the test she herself insisted on.",
+  bible:[
+    "Revelation 12:17 &mdash; the remnant&hellip; have the testimony of Jesus Christ.",
+    "Revelation 19:10 &mdash; the testimony of Jesus is the spirit of prophecy.",
+    "Joel 2:28 &mdash; your sons and your daughters shall prophesy.",
+    "Amos 3:7 &mdash; he revealeth his secret unto his servants the prophets.",
+    "1 Thessalonians 5:19&ndash;21 &mdash; despise not prophesyings; prove all things.",
+    "Isaiah 8:20 &mdash; the test to be applied."
+  ],
+  egw:[
+    "<i>Colporteur Ministry</i>, p. 125 &mdash; a lesser light to lead men to the greater light (first published in the <i>Review and Herald</i>, 20 January 1903).",
+    "<i>Testimonies for the Church</i>, vol. 5, pp. 663&ndash;665 &mdash; on the purpose of the Testimonies."
+  ]
+},
+{
+  id:"q03", section:"Scripture and authority", topic:"Settling a dispute", fb:"Fundamental Belief 1",
+  text:"Two members of your church disagree over a point of doctrine. Both are sincere. How should it be settled?",
+  options:[
+    {v:"vote", label:"Take a vote, or let the majority view stand."},
+    {v:"pastor_decides", label:"Whatever the pastor or conference says settles it."},
+    {v:"agree_to_differ", label:"Leave it &mdash; doctrine divides, and love matters more than being right."},
+    {v:"search_scripture", label:"Search the Scriptures together, comparing verse with verse, until the weight of Bible evidence is clear."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"search_scripture",
+  summary:"The Bereans were called noble for testing even an apostle against Scripture. Neither a majority nor an office decides truth &mdash; the Word does.",
+  bible:[
+    "Acts 17:11 &mdash; they searched the scriptures daily, whether those things were so.",
+    "Isaiah 28:9&ndash;10 &mdash; precept upon precept; line upon line.",
+    "Acts 15:6&ndash;18 &mdash; the Jerusalem council reasoned from Scripture before deciding.",
+    "1 Corinthians 2:13 &mdash; comparing spiritual things with spiritual.",
+    "Exodus 23:2 &mdash; thou shalt not follow a multitude to do evil."
+  ],
+  egw:[
+    "<i>The Great Controversy</i>, ch. 37 &mdash; on the Bible as safeguard against error.",
+    "<i>Counsels to Writers and Editors</i>, ch. 4, &lsquo;Search the Scriptures&rsquo;."
+  ]
+},
+
+/* ============ B. GOD, CREATION AND MAN ============ */
+{
+  id:"q04", section:"God, creation and man", topic:"The Godhead", fb:"Fundamental Beliefs 2&ndash;5", type:"ad",
+  text:"There is one God: Father, Son and Holy Spirit &mdash; three co-eternal Persons.",
+  options:[{v:"agree",label:"Agree"},{v:"disagree",label:"Disagree"},{v:"unsure",label:"Not sure"}],
+  aligned:"agree",
+  summary:"Scripture presents one God in three Persons, each fully divine and eternal.",
+  bible:[
+    "Matthew 28:19 &mdash; baptising in the name of the Father, and of the Son, and of the Holy Ghost.",
+    "2 Corinthians 13:14 &mdash; the grace of Christ, the love of God, the communion of the Holy Ghost.",
+    "John 1:1&ndash;3 &mdash; the Word was God, and all things were made by him.",
+    "Deuteronomy 6:4 &mdash; the Lord our God is one Lord."
+  ],
+  egw:[
+    "<i>Evangelism</i>, p. 615 &mdash; the three living Persons of the heavenly trio.",
+    "<i>The Desire of Ages</i>, ch. 1 &mdash; in Christ is life, original, unborrowed, underived."
+  ]
+},
+{
+  id:"q05", section:"God, creation and man", topic:"Creation", fb:"Fundamental Belief 6",
+  text:"How do you understand the creation account in Genesis 1?",
+  options:[
+    {v:"long_ages", label:"Six long ages or periods, each covering millions of years."},
+    {v:"poetry", label:"Genesis 1 is poetry and does not describe how creation actually happened."},
+    {v:"theistic_evolution", label:"God used evolution over long ages and Genesis is a picture of it."},
+    {v:"six_literal_days", label:"Six literal, consecutive, twenty-four-hour days, followed by the Sabbath &mdash; a recent creation."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"six_literal_days",
+  summary:"The seventh-day Sabbath rests on a literal creation week. If the days are ages, the fourth commandment loses its foundation.",
+  bible:[
+    "Genesis 1:5 &mdash; the evening and the morning were the first day.",
+    "Exodus 20:11 &mdash; in six days the Lord made heaven and earth&hellip; and rested the seventh day.",
+    "Psalm 33:6, 9 &mdash; he spake, and it was done.",
+    "Hebrews 11:3 &mdash; the worlds were framed by the word of God."
+  ],
+  egw:[
+    "<i>Patriarchs and Prophets</i>, ch. 2, &lsquo;The Creation&rsquo; &mdash; each day was a literal day of twenty-four hours.",
+    "<i>Education</i>, ch. 15, &lsquo;Science and the Bible&rsquo;."
+  ]
+},
+{
+  id:"q06", section:"God, creation and man", topic:"The state of the dead", fb:"Fundamental Belief 26",
+  text:"What happens to a person when they die?",
+  options:[
+    {v:"straight_to_heaven", label:"The soul goes straight to heaven or to hell at death."},
+    {v:"sleep", label:"They sleep, unconscious, until the resurrection at Christ's return."},
+    {v:"immortal_soul", label:"The soul is naturally immortal and continues on in some conscious form."},
+    {v:"can_communicate", label:"The dead can communicate with the living."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"sleep",
+  summary:"Death is a sleep. Consciousness, thought and praise cease until Jesus calls the sleeping saints at the last trump.",
+  bible:[
+    "Ecclesiastes 9:5&ndash;6 &mdash; the dead know not any thing.",
+    "Psalm 146:4 &mdash; his breath goeth forth&hellip; in that very day his thoughts perish.",
+    "John 11:11&ndash;14 &mdash; Lazarus sleepeth&hellip; Lazarus is dead.",
+    "1 Thessalonians 4:16 &mdash; the dead in Christ shall rise first.",
+    "1 Timothy 6:15&ndash;16 &mdash; God only hath immortality."
+  ],
+  egw:[
+    "<i>The Great Controversy</i>, ch. 33, &lsquo;The First Great Deception&rsquo;.",
+    "<i>The Great Controversy</i>, ch. 34, &lsquo;Can Our Dead Speak to Us?&rsquo;"
+  ]
+},
+{
+  id:"q07", section:"God, creation and man", topic:"The fate of the wicked", fb:"Fundamental Belief 27", type:"ad",
+  text:"The wicked will burn in conscious torment for ever and ever.",
+  options:[{v:"disagree",label:"Disagree"},{v:"agree",label:"Agree"},{v:"unsure",label:"Not sure"}],
+  aligned:"disagree",
+  summary:"The fire is eternal in its result, not in its duration. Sin and sinners are put out of existence, and the universe is clean. Note this statement is worded the opposite way round &mdash; read it carefully.",
+  bible:[
+    "Malachi 4:1&ndash;3 &mdash; it shall leave them neither root nor branch&hellip; they shall be ashes.",
+    "Psalm 37:10, 20 &mdash; thou shalt diligently consider his place, and it shall not be.",
+    "Romans 6:23 &mdash; the wages of sin is death.",
+    "Obadiah 16 &mdash; they shall be as though they had not been.",
+    "Revelation 20:9 &mdash; fire came down from God out of heaven, and devoured them."
+  ],
+  egw:[
+    "<i>The Great Controversy</i>, ch. 42, &lsquo;The Controversy Ended&rsquo;.",
+    "<i>The Great Controversy</i>, ch. 33 &mdash; on the character of God and eternal torment."
+  ]
+},
+
+/* ============ C. SALVATION, FAITH AND LOVE ============ */
+{
+  id:"q08", section:"Salvation, faith and love", topic:"How a person is saved", fb:"Fundamental Belief 10",
+  text:"How is a person saved?",
+  options:[
+    {v:"faith_plus_works", label:"By faith plus enough good works to earn acceptance."},
+    {v:"commandment_keeping", label:"By keeping the commandments faithfully."},
+    {v:"grace_through_faith", label:"By grace, through faith in Christ alone. Obedience is the fruit of salvation, never the price of it."},
+    {v:"sincerity", label:"Sincere people of any belief will be saved."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"grace_through_faith",
+  summary:"Salvation is a gift. Works never buy it, but a saved person is changed and begins to obey.",
+  bible:[
+    "Ephesians 2:8&ndash;10 &mdash; by grace are ye saved through faith&hellip; created in Christ Jesus unto good works.",
+    "Romans 3:24&ndash;28 &mdash; justified freely by his grace.",
+    "Titus 3:5 &mdash; not by works of righteousness which we have done.",
+    "John 14:15 &mdash; if ye love me, keep my commandments."
+  ],
+  egw:[
+    "<i>Steps to Christ</i>, ch. 7, &lsquo;The Test of Discipleship&rsquo;.",
+    "<i>Christ's Object Lessons</i>, ch. 24, &lsquo;Without a Wedding Garment&rsquo;."
+  ]
+},
+{
+  id:"q09", section:"Salvation, faith and love", topic:"Faith and works", fb:"Fundamental Beliefs 10&ndash;11",
+  text:"Paul says a man is justified by faith without the deeds of the law (Romans 3:28). James says faith without works is dead (James 2:20). How do these fit together?",
+  options:[
+    {v:"contradiction", label:"They do not really fit &mdash; the two writers disagree."},
+    {v:"works_prove_faith", label:"Paul is speaking of how we are justified; James of how genuine faith proves itself. Works are the evidence of salvation, not its cause."},
+    {v:"paul_only", label:"Paul is the gospel; James is a lesser epistle we need not press."},
+    {v:"balance_50_50", label:"Salvation is part faith and part works &mdash; both contribute."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"works_prove_faith",
+  summary:"There is no contradiction. Paul is answering the man who thinks he can earn heaven; James is answering the man who thinks he can claim heaven and live as he pleases. Faith alone saves, but the faith that saves is never alone.",
+  bible:[
+    "Romans 3:28 &mdash; justified by faith without the deeds of the law.",
+    "James 2:17&ndash;20 &mdash; faith, if it hath not works, is dead.",
+    "James 2:21&ndash;23 &mdash; Abraham's offering of Isaac showed the faith he already had.",
+    "Galatians 5:6 &mdash; faith which worketh by love.",
+    "Ephesians 2:8&ndash;10 &mdash; saved by grace, created unto good works."
+  ],
+  egw:[
+    "<i>Steps to Christ</i>, ch. 7 &mdash; on works as the fruit, not the root.",
+    "<i>Christ's Object Lessons</i>, ch. 21, &lsquo;Without a Wedding Garment&rsquo; &mdash; on the robe of Christ's righteousness."
+  ]
+},
+{
+  id:"q10", section:"Salvation, faith and love", topic:"What sin is", fb:"Fundamental Belief 11",
+  text:"Which best defines sin?",
+  options:[
+    {v:"transgression_law", label:"The transgression of God's law &mdash; a chosen act, word or thought against what God has commanded."},
+    {v:"nature_only", label:"The nature we are born with, which we cannot help and are not responsible for."},
+    {v:"falling_short", label:"Any falling short of God's perfect ideal, whether we knew it or not, whether we chose it or not."},
+    {v:"broken_relationship", label:"A broken relationship with God rather than the breaking of a rule."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"transgression_law",
+  summary:"How a person defines sin decides almost everything else about how they understand salvation and victory. Scripture gives a definition and John states it plainly.",
+  bible:[
+    "1 John 3:4 &mdash; sin is the transgression of the law.",
+    "James 4:17 &mdash; to him that knoweth to do good, and doeth it not, to him it is sin.",
+    "Romans 4:15 &mdash; where no law is, there is no transgression.",
+    "Romans 7:7 &mdash; I had not known sin, but by the law.",
+    "Luke 12:47&ndash;48 &mdash; the servant who knew, and the servant who knew not."
+  ],
+  egw:[
+    "<i>The Great Controversy</i>, ch. 29, &lsquo;The Origin of Evil&rsquo;.",
+    "<i>Steps to Christ</i>, ch. 3, &lsquo;Repentance&rsquo;."
+  ],
+  note:"Dennis Priebe treats this question at length in <i>Face to Face With the Real Gospel</i>, arguing that a wrong definition of sin here is the root of most confusion about victory and perfection."
+},
+{
+  id:"q11", section:"Salvation, faith and love", topic:"Obedience and love", fb:"Fundamental Belief 11",
+  text:"A man keeps the Sabbath carefully, returns a full tithe, eats no unclean meat, and never misses a service. At home he is harsh with his wife and cold to his children. What would you say about him?",
+  options:[
+    {v:"doing_well", label:"He is doing well &mdash; nobody is perfect, and the important things are in order."},
+    {v:"form_without_power", label:"He has the form of godliness but is missing its power. Without love, the rest counts for nothing."},
+    {v:"standards_dont_matter", label:"This shows that outward standards do not really matter; only kindness does."},
+    {v:"private_matter", label:"How a man treats his family is a private matter, separate from his religion."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"form_without_power",
+  summary:"Paul is blunt: without love, the most impressive religion is nothing. But the answer is not to drop the standards &mdash; it is that obedience without love was never obedience at all, since love is the fulfilling of the law.",
+  bible:[
+    "1 Corinthians 13:1&ndash;3 &mdash; though I have all faith&hellip; and have not charity, I am nothing.",
+    "2 Timothy 3:1&ndash;5 &mdash; having a form of godliness, but denying the power thereof.",
+    "Matthew 23:23 &mdash; ye pay tithe of mint&hellip; and have omitted the weightier matters.",
+    "Romans 13:10 &mdash; love is the fulfilling of the law.",
+    "1 John 4:20 &mdash; if a man say, I love God, and hateth his brother, he is a liar.",
+    "Colossians 3:19 &mdash; husbands, love your wives, and be not bitter against them."
+  ],
+  egw:[
+    "<i>The Adventist Home</i>, ch. 3, &lsquo;A Sacred Circle&rsquo;.",
+    "<i>Thoughts From the Mount of Blessing</i>, ch. 3 &mdash; on the righteousness that exceeds that of the Pharisees."
+  ]
+},
+{
+  id:"q12", section:"Salvation, faith and love", topic:"Overcoming sin", fb:"Fundamental Belief 11",
+  text:"Can a Christian gain victory over known, deliberate sin in this life?",
+  options:[
+    {v:"no_sin_daily", label:"No &mdash; we go on sinning daily until Jesus comes, and grace simply covers it."},
+    {v:"own_effort", label:"Yes, but by our own effort and discipline."},
+    {v:"doesnt_matter", label:"The question does not really matter."},
+    {v:"yes_by_christ", label:"Yes &mdash; through Christ's power a believer can stop practising known sin. Christ never asks what He does not supply."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"yes_by_christ",
+  summary:"Scripture never treats sin as unavoidable for the believer. The power is Christ's, not ours, but the victory is real.",
+  bible:[
+    "1 John 3:6&ndash;9 &mdash; whosoever abideth in him sinneth not.",
+    "Romans 6:14 &mdash; sin shall not have dominion over you.",
+    "Jude 24 &mdash; able to keep you from falling.",
+    "1 Corinthians 10:13 &mdash; a way to escape, that ye may be able to bear it.",
+    "Revelation 3:21 &mdash; to him that overcometh will I grant to sit with me in my throne.",
+    "Philippians 4:13 &mdash; I can do all things through Christ which strengtheneth me."
+  ],
+  egw:[
+    "<i>Christ's Object Lessons</i>, ch. 5, &lsquo;First the Blade, Then the Ear&rsquo;.",
+    "<i>The Desire of Ages</i>, ch. 34, &lsquo;The Invitation&rsquo;.",
+    "<i>Steps to Christ</i>, ch. 6, &lsquo;Faith and Acceptance&rsquo;."
+  ],
+  note:"Dennis Priebe's <i>Face to Face With the Real Gospel</i> and <i>Sin, Salvation and Sanctification</i> deal with this at length."
+},
+{
+  id:"q13", section:"Salvation, faith and love", topic:"The human nature of Christ", fb:"Not settled by the 28",
+  text:"When Christ became man, what nature did He take?",
+  options:[
+    {v:"unfallen_adam", label:"The unfallen nature Adam had before he sinned."},
+    {v:"unlike_ours", label:"A nature unlike ours in every way, so that His victory is not a pattern for us."},
+    {v:"fallen_yet_sinless", label:"Our fallen nature after four thousand years of sin, yet He never sinned and had no propensity to sin."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"fallen_yet_sinless",
+  summary:"Christ took the nature we actually have, met temptation on our ground, and overcame &mdash; which is why His victory is a pattern and not merely a rescue.",
+  bible:[
+    "Hebrews 2:14&ndash;17 &mdash; in all things it behoved him to be made like unto his brethren.",
+    "Hebrews 4:15 &mdash; tempted like as we are, yet without sin.",
+    "Romans 8:3 &mdash; in the likeness of sinful flesh.",
+    "Galatians 4:4 &mdash; made of a woman, made under the law.",
+    "Luke 1:35 &mdash; that holy thing which shall be born of thee."
+  ],
+  egw:[
+    "<i>The Desire of Ages</i>, ch. 4, &lsquo;Unto You a Saviour&rsquo; &mdash; He took our nature in its fallen condition.",
+    "<i>The Desire of Ages</i>, ch. 12, &lsquo;The Temptation&rsquo;.",
+    "<i>Medical Ministry</i>, p. 181 &mdash; the Baker letter, warning that He had no evil propensity."
+  ],
+  note:"Sincere Adventists differ here and the Fundamental Beliefs do not settle it. Both positions cite Ellen White, and both citations are real &mdash; the two references above are the ones each side rests on. This survey follows the position held by Dennis Priebe and Stephen Bohr. If you answered differently, weigh both statements rather than either alone."
+},
+
+/* ============ D. THE SANCTUARY AND THE JUDGMENT ============ */
+{
+  id:"q14", section:"The sanctuary and the judgment", topic:"1844", fb:"Fundamental Belief 24",
+  text:"What do you understand happened in 1844?",
+  options:[
+    {v:"something_unclear", label:"Something happened, but I could not explain what."},
+    {v:"symbol_only", label:"It is a symbol or an idea rather than a real event at a real date."},
+    {v:"most_holy_judgment", label:"Christ entered the Most Holy Place of the heavenly sanctuary and began the work of investigative judgment."},
+    {v:"reject", label:"I do not accept the 1844 teaching."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"most_holy_judgment",
+  summary:"Daniel 8:14 and the 2300 days lead to a real work begun at a real date in the heavenly sanctuary. This is the doctrine that gives the Advent movement its reason for existing.",
+  bible:[
+    "Daniel 8:14 &mdash; unto two thousand and three hundred days; then shall the sanctuary be cleansed.",
+    "Daniel 9:24&ndash;27 &mdash; the seventy weeks cut off, anchoring the date.",
+    "Hebrews 8:1&ndash;2 &mdash; a minister of the sanctuary, and of the true tabernacle.",
+    "Hebrews 9:23&ndash;24 &mdash; the heavenly things themselves purified.",
+    "Revelation 14:7 &mdash; the hour of his judgment is come."
+  ],
+  egw:[
+    "<i>The Great Controversy</i>, ch. 23, &lsquo;What Is the Sanctuary?&rsquo;",
+    "<i>The Great Controversy</i>, ch. 24, &lsquo;In the Holy of Holies&rsquo;."
+  ]
+},
+{
+  id:"q15", section:"The sanctuary and the judgment", topic:"Christ's present work", fb:"Fundamental Belief 23",
+  text:"What is Christ doing right now?",
+  options:[
+    {v:"resting", label:"His work was finished at the cross; He is waiting until it is time to return."},
+    {v:"high_priest", label:"He is ministering as our High Priest in the heavenly sanctuary, applying the benefits of His sacrifice."},
+    {v:"everywhere_only", label:"He is simply present everywhere; the idea of Him being in a particular place is figurative."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"high_priest",
+  summary:"The cross was the sacrifice; the sanctuary is where its benefits are applied. Hebrews presents an active High Priest, not a resting one.",
+  bible:[
+    "Hebrews 7:25 &mdash; he ever liveth to make intercession for them.",
+    "Hebrews 8:1&ndash;2 &mdash; we have such an high priest&hellip; a minister of the sanctuary.",
+    "Hebrews 9:24 &mdash; now to appear in the presence of God for us.",
+    "1 John 2:1 &mdash; we have an advocate with the Father.",
+    "Hebrews 4:14&ndash;16 &mdash; let us therefore come boldly unto the throne of grace."
+  ],
+  egw:[
+    "<i>The Great Controversy</i>, ch. 24, &lsquo;In the Holy of Holies&rsquo;.",
+    "<i>Early Writings</i>, pp. 250&ndash;255 &mdash; on the two apartments."
+  ]
+},
+{
+  id:"q16", section:"The sanctuary and the judgment", topic:"The investigative judgment", fb:"Fundamental Belief 24",
+  text:"In the investigative judgment, what is being examined?",
+  options:[
+    {v:"records_of_professed", label:"The records of those who have professed faith in God, to see who has truly abided in Christ."},
+    {v:"everyone_unbelievers", label:"Every person who has ever lived, believer and unbeliever alike, all at once."},
+    {v:"gods_character", label:"Nothing is examined &mdash; the judgment is only about vindicating God's character before the universe."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"records_of_professed",
+  summary:"Judgment begins at the house of God. The books are opened on those who have claimed His name &mdash; the wicked are judged during the thousand years that follow.",
+  bible:[
+    "1 Peter 4:17 &mdash; judgment must begin at the house of God.",
+    "Daniel 7:9&ndash;10 &mdash; the judgment was set, and the books were opened.",
+    "Ecclesiastes 12:14 &mdash; God shall bring every work into judgment.",
+    "Revelation 20:4, 12 &mdash; judgment given to the saints during the thousand years.",
+    "Matthew 22:11&ndash;13 &mdash; the king came in to see the guests."
+  ],
+  egw:[
+    "<i>The Great Controversy</i>, ch. 28, &lsquo;Facing Life's Record&rsquo;.",
+    "<i>Christ's Object Lessons</i>, ch. 24, &lsquo;Without a Wedding Garment&rsquo;."
+  ]
+},
+{
+  id:"q17", section:"The sanctuary and the judgment", topic:"Assurance", fb:"Fundamental Beliefs 10, 24",
+  text:"A young member says: &ldquo;If my case may still come up in judgment, how can I ever know I am saved?&rdquo; What would you tell her?",
+  options:[
+    {v:"cannot_know", label:"She cannot know. Nobody can be sure until the judgment is over."},
+    {v:"once_saved", label:"Once she accepted Christ she is saved and the judgment cannot affect her either way."},
+    {v:"assurance_in_christ", label:"She may have full assurance today while she is abiding in Christ. The judgment does not threaten the one who is holding to Him; it settles the record of those who let go."},
+    {v:"try_harder", label:"She should worry a little &mdash; it keeps a person striving."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"assurance_in_christ",
+  summary:"The judgment is not God searching for a reason to shut people out. Assurance is real and present for the one abiding in Christ; what it is not is a guarantee independent of that abiding.",
+  bible:[
+    "1 John 5:11&ndash;13 &mdash; these things have I written&hellip; that ye may know that ye have eternal life.",
+    "John 5:24 &mdash; hath everlasting life, and shall not come into condemnation.",
+    "Romans 8:1 &mdash; no condemnation to them which are in Christ Jesus.",
+    "John 15:4&ndash;6 &mdash; abide in me&hellip; if a man abide not in me, he is cast forth.",
+    "Hebrews 3:14 &mdash; if we hold the beginning of our confidence stedfast unto the end.",
+    "2 Peter 1:10 &mdash; make your calling and election sure."
+  ],
+  egw:[
+    "<i>Steps to Christ</i>, ch. 6, &lsquo;Faith and Acceptance&rsquo;.",
+    "<i>Steps to Christ</i>, ch. 8, &lsquo;Growing Up Into Christ&rsquo;."
+  ]
+},
+{
+  id:"q18", section:"The sanctuary and the judgment", topic:"The Day of Atonement", fb:"Fundamental Belief 24",
+  text:"In the earthly sanctuary service, what did the yearly Day of Atonement represent?",
+  options:[
+    {v:"the_cross", label:"The cross &mdash; Christ's death for sin."},
+    {v:"final_cleansing", label:"The final work of blotting out sin and cleansing the sanctuary, at the close of the plan of salvation."},
+    {v:"daily_forgiveness", label:"The daily forgiveness a believer receives whenever he confesses."},
+    {v:"ceremony_only", label:"A ceremony for Israel only, with no meaning for us."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"final_cleansing",
+  summary:"The daily service pointed to forgiveness through the cross; the yearly service pointed to the final removal of sin. Leviticus 16 is the pattern for what began in 1844.",
+  bible:[
+    "Leviticus 16:29&ndash;34 &mdash; once a year, to make an atonement for all their sins.",
+    "Leviticus 16:16 &mdash; because of the uncleanness of the children of Israel.",
+    "Hebrews 9:6&ndash;7 &mdash; the priests went always into the first tabernacle&hellip; but into the second once every year.",
+    "Hebrews 9:23 &mdash; the heavenly things themselves with better sacrifices.",
+    "Daniel 8:14 &mdash; then shall the sanctuary be cleansed.",
+    "Acts 3:19 &mdash; that your sins may be blotted out."
+  ],
+  egw:[
+    "<i>Patriarchs and Prophets</i>, ch. 30, &lsquo;The Tabernacle and Its Services&rsquo;.",
+    "<i>The Great Controversy</i>, ch. 23, &lsquo;What Is the Sanctuary?&rsquo;"
+  ]
+},
+{
+  id:"q19", section:"The sanctuary and the judgment", topic:"The scapegoat", fb:"Fundamental Belief 24",
+  text:"Who does the scapegoat &mdash; Azazel &mdash; of Leviticus 16 represent?",
+  options:[
+    {v:"christ_bearing", label:"Christ, bearing our sins away."},
+    {v:"satan", label:"Satan, on whom the responsibility for sin is finally laid, and who is destroyed with it."},
+    {v:"sinner", label:"The unrepentant sinner."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"satan",
+  summary:"The Lord's goat was slain and its blood taken in &mdash; that is Christ. The live goat was not slain and carried no sin into the sanctuary; it bore the responsibility away into a land not inhabited. Confusing the two collapses the whole sanctuary picture.",
+  bible:[
+    "Leviticus 16:8&ndash;10 &mdash; one lot for the Lord, and the other lot for the scapegoat.",
+    "Leviticus 16:20&ndash;22 &mdash; sent away by the hand of a fit man into the wilderness.",
+    "Revelation 20:1&ndash;3 &mdash; Satan bound a thousand years in the bottomless pit.",
+    "Revelation 20:10 &mdash; cast into the lake of fire.",
+    "Hebrews 9:28 &mdash; Christ was once offered to bear the sins of many."
+  ],
+  egw:[
+    "<i>The Great Controversy</i>, ch. 23 &mdash; on the two goats.",
+    "<i>Patriarchs and Prophets</i>, ch. 30, &lsquo;The Tabernacle and Its Services&rsquo;."
+  ]
+},
+
+/* ============ E. LAW, SABBATH AND LAST THINGS ============ */
+{
+  id:"q20", section:"Law, Sabbath and last things", topic:"The law of God", fb:"Fundamental Belief 19", type:"ad",
+  text:"The Ten Commandments are still binding on Christians today.",
+  options:[{v:"agree",label:"Agree"},{v:"disagree",label:"Disagree"},{v:"unsure",label:"Not sure"}],
+  aligned:"agree",
+  summary:"Grace does not cancel the law. The law shows us our sin; grace pardons it and writes the law in the heart.",
+  bible:[
+    "Matthew 5:17&ndash;19 &mdash; I am not come to destroy, but to fulfil.",
+    "Romans 3:31 &mdash; we establish the law.",
+    "Romans 7:12 &mdash; the law is holy, and the commandment holy, and just, and good.",
+    "James 2:10&ndash;12 &mdash; the law of liberty.",
+    "Revelation 14:12 &mdash; here are they that keep the commandments of God, and the faith of Jesus."
+  ],
+  egw:[
+    "<i>The Great Controversy</i>, ch. 25, &lsquo;God's Law Immutable&rsquo;.",
+    "<i>Patriarchs and Prophets</i>, ch. 27, &lsquo;The Law Given to Israel&rsquo;."
+  ]
+},
+{
+  id:"q21", section:"Law, Sabbath and last things", topic:"The Sabbath", fb:"Fundamental Belief 20",
+  text:"Which comes closest to your view of the Sabbath?",
+  options:[
+    {v:"any_one_day", label:"Any one day in seven will do, as long as it is set apart."},
+    {v:"ceremonial_abolished", label:"The Sabbath was ceremonial and was abolished at the cross."},
+    {v:"sunday", label:"Sunday is now the Christian day of worship in place of the Sabbath."},
+    {v:"seventh_day", label:"The seventh day, Saturday, is God's Sabbath and is binding on all people today."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"seventh_day",
+  summary:"The Sabbath was given at creation, before sin and before Israel, placed in the heart of the moral law, kept by Christ, and it continues into the new earth.",
+  bible:[
+    "Genesis 2:2&ndash;3 &mdash; God blessed the seventh day, and sanctified it.",
+    "Exodus 20:8&ndash;11 &mdash; remember the sabbath day, to keep it holy.",
+    "Mark 2:27&ndash;28 &mdash; the Son of man is Lord also of the sabbath.",
+    "Luke 4:16 &mdash; as his custom was, he went into the synagogue on the sabbath day.",
+    "Isaiah 66:22&ndash;23 &mdash; from one sabbath to another shall all flesh come to worship."
+  ],
+  egw:[
+    "<i>The Great Controversy</i>, ch. 25 &mdash; on the seal of God's law.",
+    "<i>Patriarchs and Prophets</i>, ch. 2 &mdash; the Sabbath instituted at creation."
+  ]
+},
+{
+  id:"q22", section:"Law, Sabbath and last things", topic:"The Sabbath tested", fb:"Fundamental Belief 20",
+  text:"A member is offered a good job. The work is honest, the pay would lift his family out of debt, but it requires Saturday shifts. What counsel would you give?",
+  options:[
+    {v:"take_it_provide", label:"Take it &mdash; providing for your family is also a commandment."},
+    {v:"take_temporarily", label:"Take it for now and look for something else later; God understands the circumstances."},
+    {v:"decline_and_trust", label:"Decline the Saturday work, make the need known, and trust God to provide &mdash; while the church stands with him practically, not just in word."},
+    {v:"personal_choice", label:"It is a personal decision and no one should counsel him either way."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"decline_and_trust",
+  summary:"The command is plain, and God has promised to provide for those who honour it. But notice the second half of the answer: a church that tells a man to refuse the shift and then leaves him to face the debt alone has only done half of what Scripture requires.",
+  bible:[
+    "Exodus 20:9&ndash;10 &mdash; six days shalt thou labour&hellip; the seventh is the sabbath.",
+    "Matthew 6:31&ndash;33 &mdash; seek ye first the kingdom of God&hellip; and all these things shall be added.",
+    "Isaiah 33:15&ndash;16 &mdash; bread shall be given him; his waters shall be sure.",
+    "Acts 5:29 &mdash; we ought to obey God rather than men.",
+    "James 2:15&ndash;16 &mdash; depart in peace, be ye warmed and filled &mdash; the empty word.",
+    "1 Timothy 5:8 &mdash; on providing for one's own."
+  ],
+  egw:[
+    "<i>Testimonies for the Church</i>, vol. 6, section on Sabbath observance.",
+    "<i>The Ministry of Healing</i>, ch. 15, &lsquo;The Care of the Poor&rsquo;."
+  ]
+},
+{
+  id:"q23", section:"Law, Sabbath and last things", topic:"The Second Coming", fb:"Fundamental Belief 25", type:"ad",
+  text:"Christ's return will be literal, personal, visible and seen by the whole world.",
+  options:[{v:"agree",label:"Agree"},{v:"disagree",label:"Disagree"},{v:"unsure",label:"Not sure"}],
+  aligned:"agree",
+  summary:"The Second Coming is an event, not a feeling and not a private arrival. Every eye will see Him.",
+  bible:[
+    "Acts 1:9&ndash;11 &mdash; this same Jesus&hellip; shall so come in like manner.",
+    "Matthew 24:27, 30 &mdash; as the lightning cometh out of the east.",
+    "Revelation 1:7 &mdash; every eye shall see him.",
+    "1 Thessalonians 4:16&ndash;17 &mdash; with a shout, with the voice of the archangel."
+  ],
+  egw:[
+    "<i>The Great Controversy</i>, ch. 40, &lsquo;God's People Delivered&rsquo;.",
+    "<i>The Desire of Ages</i>, ch. 87, &lsquo;To My Father, and Your Father&rsquo;."
+  ]
+},
+{
+  id:"q24", section:"Law, Sabbath and last things", topic:"The secret rapture", fb:"Fundamental Belief 25", type:"ad",
+  text:"Before the tribulation, the righteous will be taken away secretly, and the rest of the world will be left behind without knowing what happened.",
+  options:[{v:"disagree",label:"Disagree"},{v:"agree",label:"Agree"},{v:"unsure",label:"Not sure"}],
+  aligned:"disagree",
+  summary:"Scripture describes a coming that is loud, visible and worldwide. A secret rapture followed by a second chance is a nineteenth-century idea, not a Bible teaching.",
+  bible:[
+    "1 Thessalonians 4:16 &mdash; with a shout&hellip; and with the trump of God &mdash; nothing secret.",
+    "Matthew 24:26&ndash;27 &mdash; believe it not&hellip; as the lightning shineth.",
+    "2 Peter 3:10 &mdash; the elements shall melt with fervent heat.",
+    "Revelation 6:14&ndash;17 &mdash; the great day of his wrath is come."
+  ],
+  egw:[
+    "<i>The Great Controversy</i>, ch. 39, &lsquo;The Time of Trouble&rsquo; &mdash; the saints pass through it, not around it.",
+    "<i>The Great Controversy</i>, ch. 20, &lsquo;A Great Religious Awakening&rsquo;."
+  ]
+},
+{
+  id:"q25", section:"Law, Sabbath and last things", topic:"The millennium", fb:"Fundamental Belief 27",
+  text:"Where are the redeemed during the thousand years of Revelation 20?",
+  options:[
+    {v:"restored_earth", label:"Reigning on a restored earth with Christ ruling from Jerusalem."},
+    {v:"symbol_church_age", label:"The thousand years is only a symbol of the church age."},
+    {v:"in_heaven", label:"In heaven with Christ, while the earth lies desolate and Satan is bound to it."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"in_heaven",
+  summary:"Jesus takes His people to the Father's house. The earth is left empty for a thousand years, and the wicked are raised only at the end of it.",
+  bible:[
+    "John 14:1&ndash;3 &mdash; I will come again, and receive you unto myself.",
+    "Revelation 20:1&ndash;6 &mdash; the rest of the dead lived not again until the thousand years were finished.",
+    "Jeremiah 4:23&ndash;27 &mdash; I beheld the earth, and, lo, it was without form, and void.",
+    "Revelation 21:2 &mdash; the holy city coming down at the end."
+  ],
+  egw:[
+    "<i>The Great Controversy</i>, ch. 41, &lsquo;Desolation of the Earth&rsquo;.",
+    "<i>The Great Controversy</i>, ch. 42, &lsquo;The Controversy Ended&rsquo;."
+  ]
+},
+{
+  id:"q26", section:"Law, Sabbath and last things", topic:"The remnant and its mission", fb:"Fundamental Belief 13", type:"ad",
+  text:"The Seventh-day Adventist Church is God's remnant church, raised up to carry the three angels' messages of Revelation 14 to the world.",
+  options:[{v:"agree",label:"Agree"},{v:"disagree",label:"Disagree"},{v:"unsure",label:"Not sure"}],
+  aligned:"agree",
+  summary:"The remnant is identified by two marks: keeping the commandments of God and having the testimony of Jesus. Its work is the message of Revelation 14, ending with the call of Revelation 18.",
+  bible:[
+    "Revelation 12:17 &mdash; the remnant&hellip; which keep the commandments of God, and have the testimony of Jesus Christ.",
+    "Revelation 14:6&ndash;12 &mdash; the everlasting gospel&hellip; to every nation.",
+    "Revelation 18:1&ndash;4 &mdash; come out of her, my people.",
+    "Isaiah 58:12 &mdash; the repairer of the breach."
+  ],
+  egw:[
+    "<i>Testimonies for the Church</i>, vol. 9, ch. 1, &lsquo;The Last Crisis&rsquo;.",
+    "<i>Testimonies to Ministers and Gospel Workers</i>, p. 58."
+  ]
+},
+
+/* ============ F. THE CHURCH AND ITS ORDER ============ */
+{
+  id:"q27", section:"The church and its order", topic:"Ordination", fb:"Not addressed by the 28",
+  text:"On the ordination of women as pastors and elders, which is closest to your view?",
+  options:[
+    {v:"women_may_be_ordained", label:"Scripture allows women to be ordained as pastors and elders."},
+    {v:"regional_decision", label:"Scripture does not address it, so it is a matter for each region to decide."},
+    {v:"male_eldership", label:"Scripture reserves the ordained pastoral and eldership office for men, while women serve in every other line of gospel work."},
+    {v:"unsure", label:"Not sure"}
+  ],
+  aligned:"male_eldership",
+  summary:"Paul grounds his instruction not in the culture of Ephesus but in the order of creation, which does not change with time or place. This does not limit women in gospel work generally &mdash; Scripture shows women prophesying, teaching and labouring in the gospel.",
+  bible:[
+    "1 Timothy 2:11&ndash;14 &mdash; the reason drawn from creation order, not culture.",
+    "1 Timothy 3:1&ndash;7 &mdash; a bishop&hellip; the husband of one wife.",
+    "Titus 1:5&ndash;9 &mdash; ordain elders in every city&hellip; the husband of one wife.",
+    "1 Corinthians 11:3 &mdash; the head of the woman is the man.",
+    "1 Corinthians 11:5 &mdash; women praying and prophesying.",
+    "Joel 2:28&ndash;29 &mdash; the Spirit poured out on sons and daughters."
+  ],
+  egw:[
+    "<i>The Acts of the Apostles</i>, ch. 9, &lsquo;The Seven Deacons&rsquo; &mdash; on the laying on of hands.",
+    "<i>Testimonies for the Church</i>, vol. 6, section on women in gospel labour."
+  ],
+  note:"The 28 Fundamental Beliefs do not address this and sincere Adventists differ. This survey follows the position set out by Pastors Stephen Bohr and Randy Skeete from Scripture and the Spirit of Prophecy."
+}
+
+];
+
+/* ============================================================
+   3. ENGINE — no need to edit below this line
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const answers = {};
+let idx = 0;
+let tallies = null;
+
+const panels = {
+  intro: $("#intro"), quiz: $("#quiz"), sending: $("#sending"), results: $("#results")
+};
+function show(name){
+  Object.values(panels).forEach(p => p.classList.remove("on"));
+  panels[name].classList.add("on");
+  $("#progress").hidden = (name !== "quiz");
+  window.scrollTo({top:0, behavior:"instant"});
+}
+
+function esc(s){ return String(s); }
+
+function renderQuestion(){
+  const q = QUESTIONS[idx];
+  $("#badge").textContent = (idx+1) + " / " + QUESTIONS.length;
+  $("#section").textContent = q.section;
+  $("#barfill").style.width = ((idx)/QUESTIONS.length*100) + "%";
+
+  const opts = q.options.map((o,i) =>
+    `<li><button class="opt${answers[q.id]===o.v?" picked":""}" data-v="${o.v}">
+       <span class="key">${String.fromCharCode(65+i)}</span>${esc(o.label)}
+     </button></li>`).join("");
+
+  const isLast = idx === QUESTIONS.length - 1;
+  panels.quiz.innerHTML = `
+    <p class="topic">${q.topic}</p>
+    <h2>${esc(q.text)}</h2>
+    <ul class="opts">${opts}</ul>
+    <div class="row">
+      ${idx>0 ? '<button class="btn ghost" id="back">Back</button>' : ''}
+      <button class="btn gold" id="next" ${answers[q.id]?'':'disabled'}>
+        ${isLast ? 'See my results' : 'Next'}
+      </button>
+    </div>`;
+
+  panels.quiz.querySelectorAll(".opt").forEach(b => {
+    b.addEventListener("click", () => {
+      answers[q.id] = b.dataset.v;
+      panels.quiz.querySelectorAll(".opt").forEach(x => x.classList.remove("picked"));
+      b.classList.add("picked");
+      $("#next").disabled = false;
+    });
+  });
+  const back = $("#back");
+  if (back) back.addEventListener("click", () => { idx--; renderQuestion(); });
+  $("#next").addEventListener("click", () => {
+    if (idx < QUESTIONS.length - 1){ idx++; renderQuestion(); }
+    else finish();
+  });
+}
+
+async function finish(){
+  show("sending");
+  await send();
+  tallies = await getTallies();
+  renderResults();
+  show("results");
+}
+
+async function send(){
+  if (ENDPOINT.indexOf("PASTE_YOUR") === 0) return;
+  try{
+    await fetch(ENDPOINT, {
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({answers:answers})
+    });
+  }catch(e){ /* results still shown; nothing is lost to the person */ }
+}
+
+async function getTallies(){
+  if (ENDPOINT.indexOf("PASTE_YOUR") === 0) return null;
+  try{
+    const r = await fetch(ENDPOINT + "?action=tallies", {method:"GET"});
+    return await r.json();
+  }catch(e){ return null; }
+}
+
+function labelFor(q, v){
+  const o = q.options.find(x => x.v === v);
+  return o ? o.label : "&mdash;";
+}
+
+function renderResults(){
+  const scored = QUESTIONS.filter(q => q.aligned);
+  const hits = scored.filter(q => answers[q.id] === q.aligned).length;
+  $("#scorenum").innerHTML = hits + " of " + scored.length;
+  $("#scoretext").textContent =
+    "of the questions, your answer matched Scripture and the Fundamental Beliefs. " +
+    "Read through the references below \u2014 they matter far more than the number.";
+
+  const enough = tallies && tallies.total >= MIN_TO_SHOW;
+  const sections = [];
+  QUESTIONS.forEach(q => { if (sections.indexOf(q.section) < 0) sections.push(q.section); });
+
+  $("#rescards").innerHTML = sections.map(sec => {
+    const qs = QUESTIONS.filter(q => q.section === sec);
+    const sc = qs.filter(q => q.aligned);
+    const sh = sc.filter(q => answers[q.id] === q.aligned).length;
+
+    const cards = qs.map(q => {
+      const mine = answers[q.id];
+      let tag;
+      if (!q.aligned) tag = '<span class="tag neutral">Not scored</span>';
+      else if (mine === q.aligned) tag = '<span class="tag ok">In harmony</span>';
+      else tag = '<span class="tag diff">Worth studying</span>';
+
+      let tallyHtml = "";
+      if (enough && tallies.counts && tallies.counts[q.id]){
+        const c = tallies.counts[q.id];
+        const tot = Object.values(c).reduce((a,b) => a+b, 0) || 1;
+        tallyHtml = `<div class="tally"><h4>How the group answered (${tot} ${tot===1?'response':'responses'})</h4>` +
+          q.options.map(o => {
+            const n = c[o.v] || 0;
+            const pct = Math.round(n/tot*100);
+            return `<div class="trow${o.v===mine?' mine':''}">
+              <div class="lbl"><span>${o.label}</span><span>${pct}%</span></div>
+              <div class="tbar"><span style="width:${pct}%"></span></div>
+            </div>`;
+          }).join("") + `</div>`;
+      } else if (tallies){
+        tallyHtml = `<div class="tally"><h4>How the group answered</h4>
+          <p class="small" style="margin:0">Percentages appear once at least ${MIN_TO_SHOW} people have taken part. This protects everyone's anonymity.</p></div>`;
+      }
+
+      return `<div class="rescard">
+        <p class="topic">${q.topic} &nbsp;&middot;&nbsp; ${q.fb}</p>
+        ${tag}
+        <p class="q">${q.text}</p>
+        <p class="yours">Your answer: <b>${labelFor(q, mine)}</b></p>
+        <p style="margin:0 0 4px">${q.summary}</p>
+        ${q.note ? `<p class="small" style="margin-top:10px">${q.note}</p>` : ''}
+        <div class="refs">
+          <h4>Scripture</h4>
+          <ul>${q.bible.map(b => `<li>${b}</li>`).join("")}</ul>
+          <h4>Spirit of Prophecy</h4>
+          <ul>${q.egw.map(e => `<li>${e}</li>`).join("")}</ul>
+        </div>
+        ${tallyHtml}
+      </div>`;
+    }).join("");
+
+    return `<div class="secblock">
+      <div class="sechead">
+        <h3>${sec}</h3>
+        <span class="secscore">${sh} of ${sc.length}</span>
+      </div>
+      ${cards}
+    </div>`;
+  }).join("");
+
+  requestAnimationFrame(() => {
+    document.querySelectorAll(".tbar span").forEach(el => {
+      const w = el.style.width; el.style.width = "0"; requestAnimationFrame(() => el.style.width = w);
+    });
+  });
+}
+
+$("#start").addEventListener("click", () => { idx = 0; show("quiz"); renderQuestion(); });
+$("#again").addEventListener("click", () => { location.reload(); });
+</script>
+</body>
+</html>
