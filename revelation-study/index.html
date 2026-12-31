@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Book of Revelation | Guide to Truth Ministry</title>
+<meta name="description" content="A free Bible study through all 22 chapters of Revelation, from Guide to Truth Ministry, New Zealand.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #fdfaf3;
+    --gold: #c9922a;
+    --red: #7a1818;
+    --dark: #1a0f00;
+    --ink: #2a1a00;
+    --navy: #1e3a5f;
+    --green: #4a5d23;
+    --gold-light: #e8c870;
+    --parchment-dark: #ece5d0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Crimson Pro', serif;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--dark);
+    color: #fff;
+    text-align: center;
+    padding: 74px 24px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "✦";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 500px;
+    color: rgba(201,146,42,0.04);
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+  }
+  .hero .ministry-label {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+  .hero .subtitle {
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+  .hero .tagline {
+    font-size: 1rem;
+    color: #aaa;
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* LOGISTICS BANNER */
+  .logistics {
+    background: var(--navy);
+    color: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-bottom: 3px solid var(--gold);
+  }
+  .logistics-item {
+    padding: 12px 28px;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    text-align: center;
+  }
+  .logistics-item:last-child { border-right: none; }
+  .logistics-item .log-label { color: var(--gold-light); display: block; margin-bottom: 2px; font-size: 10px; }
+  @media(max-width: 500px) { .logistics-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); } }
+
+  /* PROGRESS BAR */
+  .progress-section {
+    max-width: 940px;
+    margin: 34px auto 0;
+    padding: 0 24px;
+  }
+  .progress-label {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .progress-bar {
+    background: var(--parchment-dark);
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    height: 12px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), #e8b850);
+    border-radius: 3px;
+    width: 100%; /* 22 of 22 chapters */
+    transition: width 0.8s ease;
+  }
+  .progress-note {
+    font-size: 13px;
+    color: #888;
+    font-style: italic;
+  }
+
+  /* CHAPTER GRID */
+  .grid-section {
+    max-width: 940px;
+    margin: 28px auto 0;
+    padding: 0 24px 60px;
+  }
+  .grid-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--dark);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  /* CHAPTER CARD */
+  .chapter-card {
+    background: #fff;
+    border: 1px solid var(--parchment-dark);
+    border-top: 4px solid var(--navy);
+    padding: 18px 20px;
+    border-radius: 0 0 4px 4px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .chapter-card.current { border: 2px solid var(--red); border-top-width: 4px; }
+  .chapter-card.locked { border-top-color: #ccc; opacity: 0.72; }
+
+  .current-tag {
+    position: absolute;
+    top: -12px;
+    right: 12px;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    padding: 3px 10px;
+    letter-spacing: 1px;
+    border-radius: 2px;
+  }
+  .multi-tag {
+    position: absolute;
+    top: -12px;
+    right: 12px;
+    background: var(--green);
+    color: #fff;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    padding: 3px 10px;
+    letter-spacing: 1px;
+    border-radius: 2px;
+  }
+
+  .chapter-num {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .chapter-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--dark);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  .chapter-desc {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.55;
+    margin-bottom: 14px;
+    flex-grow: 1;
+  }
+
+  .chapter-link {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    padding: 7px 16px;
+    text-decoration: none;
+    border-radius: 2px;
+    align-self: flex-start;
+  }
+  .chapter-link:hover { background: #2a4a6f; }
+  .chapter-link.multi { background: var(--green); }
+  .chapter-link.multi:hover { background: #5a7030; }
+  .chapter-link.locked-link {
+    background: #ccc;
+    color: #888;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  /* REFERENCE / RESOURCES ROW */
+  .resources {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 0 24px 50px;
+  }
+  .resources-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--dark);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .resource-card {
+    background: #faf4e6;
+    border: 1px solid var(--parchment-dark);
+    border-left: 4px solid var(--gold);
+    padding: 16px 18px;
+    border-radius: 0 4px 4px 0;
+  }
+  .resource-card h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .resource-card p { font-size: 13.5px; color: #666; margin-bottom: 10px; }
+  .resource-card a {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--red);
+    text-decoration: none;
+  }
+  .resource-card a:hover { text-decoration: underline; }
+
+  /* LINKS ROW */
+  .links-row {
+    background: var(--dark);
+    color: #fff;
+    text-align: center;
+    padding: 24px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    border-top: 3px solid var(--gold);
+  }
+  .links-row a {
+    background: rgba(255,255,255,0.1);
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    padding: 10px 22px;
+    text-decoration: none;
+    border: 1px solid rgba(201,146,42,0.4);
+    border-radius: 3px;
+  }
+  .links-row a:hover { background: rgba(201,146,42,0.2); }
+
+  /* FOOTER */
+  .footer {
+    background: #0e0a02;
+    color: #666;
+    text-align: center;
+    padding: 20px 24px;
+    font-size: 13px;
+  }
+  .footer a { color: var(--gold); text-decoration: none; }
+
+  .chapter-link:focus-visible,.links-row a:focus-visible,.chapter-extra a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .chapter-extra{font-size:14px;margin-top:10px}.chapter-extra a{color:var(--navy);margin-right:14px}
+  .how{background:#faf4e6;border:1px solid var(--parchment-dark);border-left:4px solid var(--gold);padding:16px 20px;font-size:16px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="ministry-label">Guide to Truth Ministry</div>
+  <h1>The Book of Revelation</h1>
+  <div class="subtitle">A Free Online Bible Study Series</div>
+  <p class="tagline">The companion to Daniel. Read the chapter first, search out the answers yourself, and hear the message Jesus sends to His people.</p>
+</div>
+
+<div class="logistics">
+  <div class="logistics-item"><span class="log-label">When</span>Monday Evenings</div>
+  <div class="logistics-item"><span class="log-label">Time</span>7:30 – 8:30 PM NZT</div>
+  <div class="logistics-item"><span class="log-label">Platform</span>Google Meet — write for the link</div>
+  <div class="logistics-item"><span class="log-label">Cost</span>Free</div>
+  <div class="logistics-item"><span class="log-label">Contact</span>3ampresenttruth@gmail.com</div>
+</div>
+
+<div class="progress-section">
+  <div class="progress-label">All 22 Chapters</div>
+  <div class="how"><strong>How each study works.</strong> Read the whole chapter aloud. Then go back passage by passage: find the answers in the text, open your Bible to one other passage, hear the message, and answer one question for your own heart. On the web pages the answers are hidden until you press the button. Each study fits one hour.</div>
+</div>
+
+<div class="grid-section">
+  <div class="grid-title">Study Sessions</div>
+  <div class="chapter-grid">
+
+    <!-- Chapter 1 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 1</div>
+      <div class="chapter-title">The Unveiling of Jesus Christ</div>
+      <div class="chapter-desc">Jesus loves us, He is coming, and He walks among His churches.</div>
+      <a class="chapter-link" href="Revelation_Chapter_1_Study.html" aria-label="Open Revelation 1">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_1_Study.pdf">PDF</a><a href="Revelation_Chapter_1_Study.docx">Word</a><a href="Revelation_Chapter_1_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 2 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 2</div>
+      <div class="chapter-title">Letters to the Churches — Part 1</div>
+      <div class="chapter-desc">Letters to Ephesus, Smyrna, Pergamos and Thyatira: I know you, I love you, come back, hold fast.</div>
+      <a class="chapter-link" href="Revelation_Chapter_2_Study.html" aria-label="Open Revelation 2">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_2_Study.pdf">PDF</a><a href="Revelation_Chapter_2_Study.docx">Word</a><a href="Revelation_Chapter_2_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 3 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 3</div>
+      <div class="chapter-title">Letters to the Churches — Part 2</div>
+      <div class="chapter-desc">Letters to Sardis, Philadelphia and Laodicea: wake up, hold on, open the door.</div>
+      <a class="chapter-link" href="Revelation_Chapter_3_Study.html" aria-label="Open Revelation 3">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_3_Study.pdf">PDF</a><a href="Revelation_Chapter_3_Study.docx">Word</a><a href="Revelation_Chapter_3_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 4 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 4</div>
+      <div class="chapter-title">A View into Heaven</div>
+      <div class="chapter-desc">The throne, the rainbow, and all heaven worshipping the Creator.</div>
+      <a class="chapter-link" href="Revelation_Chapter_4_Study.html" aria-label="Open Revelation 4">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_4_Study.pdf">PDF</a><a href="Revelation_Chapter_4_Study.docx">Word</a><a href="Revelation_Chapter_4_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 5 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 5</div>
+      <div class="chapter-title">The Lamb Takes the Sealed Book</div>
+      <div class="chapter-desc">A book no one could open, a Lamb who had been slain, and a song that fills the universe.</div>
+      <a class="chapter-link" href="Revelation_Chapter_5_Study.html" aria-label="Open Revelation 5">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_5_Study.pdf">PDF</a><a href="Revelation_Chapter_5_Study.docx">Word</a><a href="Revelation_Chapter_5_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 6 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 6</div>
+      <div class="chapter-title">The First Six Seals</div>
+      <div class="chapter-desc">The gospel goes out, the church is tested, and the great question is asked.</div>
+      <a class="chapter-link" href="Revelation_Chapter_6_Study.html" aria-label="Open Revelation 6">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_6_Study.pdf">PDF</a><a href="Revelation_Chapter_6_Study.docx">Word</a><a href="Revelation_Chapter_6_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 7 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 7</div>
+      <div class="chapter-title">The Sealing and the Redeemed</div>
+      <div class="chapter-desc">A sealed people and a great multitude in white.</div>
+      <a class="chapter-link" href="Revelation_Chapter_7_Study.html" aria-label="Open Revelation 7">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_7_Study.pdf">PDF</a><a href="Revelation_Chapter_7_Study.docx">Word</a><a href="Revelation_Chapter_7_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 8 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 8</div>
+      <div class="chapter-title">The Seventh Seal and the First Four Trumpets</div>
+      <div class="chapter-desc">Silence in heaven, prayers rising with incense, and warnings sounded in mercy.</div>
+      <a class="chapter-link" href="Revelation_Chapter_8_Study.html" aria-label="Open Revelation 8">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_8_Study.pdf">PDF</a><a href="Revelation_Chapter_8_Study.docx">Word</a><a href="Revelation_Chapter_8_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 9 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 9</div>
+      <div class="chapter-title">The Fifth and Sixth Trumpets</div>
+      <div class="chapter-desc">Two great woes, a limit set by God, and the saddest words in the chapter, “neither repented they.”</div>
+      <a class="chapter-link" href="Revelation_Chapter_9_Study.html" aria-label="Open Revelation 9">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_9_Study.pdf">PDF</a><a href="Revelation_Chapter_9_Study.docx">Word</a><a href="Revelation_Chapter_9_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 10 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 10</div>
+      <div class="chapter-title">The Little Book Opened</div>
+      <div class="chapter-desc">A mighty Angel, an open book, sweet in the mouth and bitter in the belly, and a people sent out again.</div>
+      <a class="chapter-link" href="Revelation_Chapter_10_Study.html" aria-label="Open Revelation 10">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_10_Study.pdf">PDF</a><a href="Revelation_Chapter_10_Study.docx">Word</a><a href="Revelation_Chapter_10_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 11 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 11</div>
+      <div class="chapter-title">The Temple Measured and the Two Witnesses</div>
+      <div class="chapter-desc">God’s word silenced and raised again, the last trumpet, and the ark seen in the temple in heaven.</div>
+      <a class="chapter-link" href="Revelation_Chapter_11_Study.html" aria-label="Open Revelation 11">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_11_Study.pdf">PDF</a><a href="Revelation_Chapter_11_Study.docx">Word</a><a href="Revelation_Chapter_11_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 12 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 12</div>
+      <div class="chapter-title">The Woman, the Dragon and the Remnant</div>
+      <div class="chapter-desc">The great controversy from its beginning in heaven to its end, and how God’s people overcome.</div>
+      <a class="chapter-link" href="Revelation_Chapter_12_Study.html" aria-label="Open Revelation 12">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_12_Study.pdf">PDF</a><a href="Revelation_Chapter_12_Study.docx">Word</a><a href="Revelation_Chapter_12_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 13 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 13</div>
+      <div class="chapter-title">The Two Beasts, the Image and the Mark</div>
+      <div class="chapter-desc">Read calmly and with an open Bible: two powers, one question. Whom will we worship?</div>
+      <a class="chapter-link" href="Revelation_Chapter_13_Study.html" aria-label="Open Revelation 13">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_13_Study.pdf">PDF</a><a href="Revelation_Chapter_13_Study.docx">Word</a><a href="Revelation_Chapter_13_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 14 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 14</div>
+      <div class="chapter-title">The Three Angels’ Messages</div>
+      <div class="chapter-desc">The Lamb on Mount Zion, God’s last call to the world, and a people who follow Him all the way.</div>
+      <a class="chapter-link" href="Revelation_Chapter_14_Study.html" aria-label="Open Revelation 14">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_14_Study.pdf">PDF</a><a href="Revelation_Chapter_14_Study.docx">Word</a><a href="Revelation_Chapter_14_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 15 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 15</div>
+      <div class="chapter-title">Preparing for the Seven Plagues</div>
+      <div class="chapter-desc">Before the plagues, a sea of glass, a song of victory, and a temple filled with glory.</div>
+      <a class="chapter-link" href="Revelation_Chapter_15_Study.html" aria-label="Open Revelation 15">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_15_Study.pdf">PDF</a><a href="Revelation_Chapter_15_Study.docx">Word</a><a href="Revelation_Chapter_15_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 16 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 16</div>
+      <div class="chapter-title">The Seven Last Plagues</div>
+      <div class="chapter-desc">The last judgments, the gathering to Armageddon, and one blessing for those who watch.</div>
+      <a class="chapter-link" href="Revelation_Chapter_16_Study.html" aria-label="Open Revelation 16">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_16_Study.pdf">PDF</a><a href="Revelation_Chapter_16_Study.docx">Word</a><a href="Revelation_Chapter_16_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 17 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 17</div>
+      <div class="chapter-title">Mystery Babylon</div>
+      <div class="chapter-desc">Two women, two cups, and the Lamb who overcomes them all.</div>
+      <a class="chapter-link" href="Revelation_Chapter_17_Study.html" aria-label="Open Revelation 17">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_17_Study.pdf">PDF</a><a href="Revelation_Chapter_17_Study.docx">Word</a><a href="Revelation_Chapter_17_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 18 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 18</div>
+      <div class="chapter-title">The Judgment of Babylon</div>
+      <div class="chapter-desc">The earth lit with glory, and the most loving call in the book, “Come out of her, my people.”</div>
+      <a class="chapter-link" href="Revelation_Chapter_18_Study.html" aria-label="Open Revelation 18">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_18_Study.pdf">PDF</a><a href="Revelation_Chapter_18_Study.docx">Word</a><a href="Revelation_Chapter_18_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 19 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 19</div>
+      <div class="chapter-title">The Second Coming of Christ</div>
+      <div class="chapter-desc">Alleluia in heaven, the marriage of the Lamb, and the King of kings riding out to bring His people home.</div>
+      <a class="chapter-link" href="Revelation_Chapter_19_Study.html" aria-label="Open Revelation 19">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_19_Study.pdf">PDF</a><a href="Revelation_Chapter_19_Study.docx">Word</a><a href="Revelation_Chapter_19_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 20 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 20</div>
+      <div class="chapter-title">The Millennium and the Final Judgment</div>
+      <div class="chapter-desc">Satan bound, the saints with Christ, the books opened, and the end of sin.</div>
+      <a class="chapter-link" href="Revelation_Chapter_20_Study.html" aria-label="Open Revelation 20">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_20_Study.pdf">PDF</a><a href="Revelation_Chapter_20_Study.docx">Word</a><a href="Revelation_Chapter_20_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 21 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 21</div>
+      <div class="chapter-title">The New Jerusalem</div>
+      <div class="chapter-desc">A new earth, no more tears, a city of light, and God Himself living with His people.</div>
+      <a class="chapter-link" href="Revelation_Chapter_21_Study.html" aria-label="Open Revelation 21">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_21_Study.pdf">PDF</a><a href="Revelation_Chapter_21_Study.docx">Word</a><a href="Revelation_Chapter_21_Slides.pptx">Slides</a></div>
+    </div>
+
+    <!-- Chapter 22 -->
+    <div class="chapter-card">
+      <div class="chapter-num">Chapter 22</div>
+      <div class="chapter-title">Eternity with Christ</div>
+      <div class="chapter-desc">The river, the tree, the face of God, and the last invitation in the Bible, “Come.”</div>
+      <a class="chapter-link" href="Revelation_Chapter_22_Study.html" aria-label="Open Revelation 22">OPEN STUDY</a>
+      <div class="chapter-extra"><a href="Revelation_Chapter_22_Study.pdf">PDF</a><a href="Revelation_Chapter_22_Study.docx">Word</a><a href="Revelation_Chapter_22_Slides.pptx">Slides</a></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="links-row">
+  <a href="https://guidetotruth.github.io/">Home</a>
+  <a href="https://guidetotruth.github.io/daniel-study/">The Book of Daniel</a>
+  <a href="mailto:3ampresenttruth@gmail.com">Inquiries</a>
+</div>
+
+<div class="footer">
+  <p>Guide to Truth Ministry &nbsp;|&nbsp; <a href="mailto:3ampresenttruth@gmail.com">3ampresenttruth@gmail.com</a> &nbsp;|&nbsp; Taranaki, New Zealand</p>
+  <p style="margin-top:6px;">Free to attend &nbsp;·&nbsp; No registration required &nbsp;·&nbsp; All welcome</p>
+  <p style="margin-top:6px;">Some symbol pictures from <a href="https://game-icons.net/">game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+</div>
+
+</body>
+</html>
